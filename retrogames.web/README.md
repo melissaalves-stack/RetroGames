@@ -1,16 +1,33 @@
-# React + Vite
+# NostalBit — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vitrine da loja NostalBit, feita com React + Vite + Bootstrap 5 + Axios.
 
-Currently, two official plugins are available:
+## Como rodar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Suba a API (`RetroGames.WebApi`) no perfil `http`, que responde em `http://localhost:5005`.
+2. Nesta pasta:
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Abra `http://localhost:5173` (a API só libera CORS para esta porta).
 
-## Expanding the ESLint configuration
+Para apontar para outro endereço da API, crie `.env.local` nesta pasta com:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+VITE_API_URL=http://localhost:5005/api
+```
+
+## Organização
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/services` | Instância do Axios e chamadas da API (`/api/Jogo`, `/api/Plataforma`, `/api/Genero`) |
+| `src/components` | Barra de navegação, destaque, filtros, cartão de jogo, paginação e modal de detalhe |
+| `src/utils` | Formatação de preço e dados visuais das capas |
+| `src/index.css` | Tema NostalBit sobre as variáveis do Bootstrap |
+
+O catálogo do script `database/004_nostalbit_catalogo.sql` precisa estar carregado
+para aparecerem os jogos dos anos 80 e o gênero "Coleção Romário".
