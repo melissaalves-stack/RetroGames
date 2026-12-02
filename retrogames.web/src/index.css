@@ -611,31 +611,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .preco-demonstracao { display: block; color: #573f25; font: 600 .83rem "Barlow", system-ui, sans-serif; }
 
-.inspecao-miniatura { display: none; }
-.estante-detalhe :is(.cenario-corrida, .cenario-espaco, .cenario-floresta, .cenario-jardim) .inspecao-miniatura {
-  position: absolute;
-  display: block;
-  width: clamp(64px, 19%, 155px);
-  aspect-ratio: 1;
-  bottom: 7%;
-  right: 10%;
-  background: url('/imagens/miniaturas-estante.webp') 0 center / 300% 100% no-repeat;
-  filter: drop-shadow(5px 8px 6px #03141c85);
-  pointer-events: none;
-}
-.estante-detalhe .cenario-corrida .inspecao-miniatura {
-  right: auto;
-  left: 12%;
-  bottom: 8%;
-  animation: corrida-vitrine 650ms ease-out both;
-}
-.estante-detalhe .cenario-espaco .inspecao-miniatura { background-position: 50% center; }
-.estante-detalhe :is(.cenario-floresta, .cenario-jardim) .inspecao-miniatura { background-position: 100% center; }
-
-@keyframes corrida-vitrine {
-  from { transform: translateX(-45%); }
-  to { transform: translateX(0); }
-}
 .dev-alvo:not(.filtros-colecao) { position: relative; }
 .dev-alvo::after {
   content: '↓';
@@ -650,4 +625,49 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   text-align: center;
   pointer-events: none;
   z-index: 2;
+}
+
+.estante-detalhe { --fundo-jogo: #051c2b; --acento-jogo: #ecad43; }
+.jogo-manchete { position: relative; margin: 1rem 0 1.6rem; padding: 0 0 1.1rem; border-bottom: 1px solid #3a5866; }
+.jogo-manchete::after { content: ''; position: absolute; bottom: -4px; left: 0; width: min(180px, 35%); height: 7px; background: #d84931; transform: skewX(-25deg); }
+.jogo-manchete p { color: var(--acento-jogo); font-weight: 700; margin: 0 0 .25rem; }
+.jogo-manchete h1 { margin: 0; max-width: 24ch; font-size: clamp(2.9rem, 7vw, 7rem); font-style: italic; line-height: .92; overflow-wrap: anywhere; }
+.estante-detalhe .detalhe-grade { grid-template-columns: minmax(0, 2fr) minmax(250px, .85fr); gap: clamp(1rem, 3vw, 2.6rem); margin-top: 0; }
+.jogo-vitrine { min-width: 0; }
+.estante-detalhe .detalhe-dados { padding: clamp(1rem, 2.4vw, 2.2rem); }
+.estante-detalhe .detalhe-dados h2 { margin-bottom: .65rem; font-size: 1.8rem; font-style: italic; }
+.jogo-fonte-arte { display: inline-block; margin-top: .7rem; color: #f0d499; font-size: .86rem; }
+.estante-detalhe .inspecao-cenario { --luz-cena: #1b5060; --trilho-cena: #bd3c2b; background: radial-gradient(ellipse at 38% 40%, var(--luz-cena), #061c2b 78%); }
+.estante-detalhe .cenario-floresta, .estante-detalhe .cenario-jardim { --luz-cena: #405333; --trilho-cena: #729445; }
+.estante-detalhe .cenario-espaco { --luz-cena: #344673; --trilho-cena: #59648f; }
+.estante-detalhe .cenario-corrida { --luz-cena: #4c3230; --trilho-cena: #c54c36; }
+.estante-detalhe .cenario-puzzle { --luz-cena: #44376e; --trilho-cena: #8471a3; }
+.estante-detalhe .inspecao-cenario::before { inset: 4% -25% 7% 34%; background: linear-gradient(158deg, transparent 42%, var(--trilho-cena) 42% 47%, #e8ae3b 47% 49%, transparent 49%); }
+.estante-detalhe .inspecao-pedestal { inset: 67% 5% 8%; opacity: .84; }
+.estante-detalhe .cenario-com-capa .inspecao-pedestal { inset-inline-start: 34%; }
+.inspecao-arte {
+  position: absolute;
+  z-index: 1;
+  inset: 8% auto 10% 5%;
+  width: 42%;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: .62rem;
+  border: 1px solid #fff3c5;
+  background: #f5e4bb;
+  box-shadow: 0 .85rem 2.75rem #0009;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.inspecao-arte img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.estante-detalhe .inspecao-palco { position: relative; z-index: 2; }
+.estante-detalhe .cenario-com-capa .inspecao-palco { padding-inline-start: 40%; }
+.estante-detalhe .cenario-com-capa .inspecao-objeto .midia-aberta { scale: 1.75; }
+@media (max-width: 960px) {
+  .estante-detalhe .detalhe-grade { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 580px) {
+  .inspecao-arte { inset-block: 20% 17%; width: 40%; padding: .3rem; }
+  .estante-detalhe .cenario-com-capa .inspecao-objeto .midia-aberta { scale: 1; }
 }

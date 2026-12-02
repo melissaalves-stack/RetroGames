@@ -3,7 +3,7 @@ import CapaCartucho from './CapaCartucho'
 import { cenarioJogo } from '../utils/cenarioJogo'
 import { tipoMidia } from '../utils/tipoMidia'
 
-export default function InspecaoMidia({ jogo, compacto = false }) {
+export default function InspecaoMidia({ jogo, compacto = false, capa }) {
   const [angulo, definirAngulo] = useState(-16)
   const [aberto, definirAberto] = useState(false)
   const arraste = useRef(null)
@@ -22,7 +22,10 @@ export default function InspecaoMidia({ jogo, compacto = false }) {
 
   return (
     <section className={`inspecao ${compacto ? 'inspecao-compacta' : ''}`} aria-label="Inspecionar mídia do jogo" data-dev="midia">
-      <div className={`inspecao-cenario cenario-${cenarioJogo(jogo)}`}>
+      <div className={`inspecao-cenario cenario-${cenarioJogo(jogo)} ${capa ? "cenario-com-capa" : ""}`}>
+        {capa && <figure className="inspecao-arte">
+          <img src={capa.arquivo} alt={`Arte da capa de ${jogo.nome}`} draggable="false" />
+        </figure>}
         <span className="inspecao-pedestal" aria-hidden="true" />
         <div className="inspecao-palco"
           role="group" aria-label="Arraste ou use as setas para girar" tabIndex={0}
@@ -40,7 +43,6 @@ export default function InspecaoMidia({ jogo, compacto = false }) {
             <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} aberto={aberto} interativa />
           </div>
         </div>
-        <span className="inspecao-miniatura" aria-hidden="true" />
       </div>
       <div className="inspecao-controles">
         <span>↔ Arraste para girar</span>
