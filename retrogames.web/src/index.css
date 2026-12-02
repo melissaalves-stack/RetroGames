@@ -466,3 +466,188 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (min-width: 681px) and (max-width: 900px) {
   .comparar-peca .midia-aberta { scale: 1.02; }
 }
+
+/* Estante: a peça, a base e a etiqueta compõem uma única vitrine. */
+#root:has(.estante-catalogo), #root:has(.estante-detalhe) { background: #051c2b; }
+.estante-catalogo, .estante-detalhe {
+  --estante-creme: #ffedbf;
+  width: min(95%, 1520px);
+  max-width: none;
+  color: var(--estante-creme);
+}
+.estante-catalogo .catalogo-titulo {
+  padding: clamp(.8rem, 2vw, 1.5rem) 0;
+  border: 0;
+  background: none;
+}
+.estante-catalogo .titulo-secao { font-size: clamp(3rem, 7vw, 6rem); }
+.estante-catalogo .titulo-secao::after { width: min(275px, 55%); background: repeating-linear-gradient(0deg, #d74830 0 4px, transparent 4px 7px); }
+.estante-catalogo .contador { color: #efdbc0; }
+.estante-catalogo .btn-contorno,
+.estante-detalhe > a { color: var(--estante-creme); border-color: #edce95; }
+.estante-catalogo .filtros { background: #102b3d; border-color: #527080; color: var(--estante-creme); }
+.estante-catalogo .cartao-jogo {
+  --base-estante: #d39428;
+  --base-escura: #9b600e;
+  --letra-estante: #17222a;
+  background: #0b2638;
+  border: 1px solid #3d5865;
+  border-radius: .35rem;
+}
+.estante-catalogo .row > :nth-child(3n+2) .cartao-jogo { --base-estante: #c24b34; --base-escura: #7c271d; --letra-estante: #fff4d2; }
+.estante-catalogo .row > :nth-child(3n+3) .cartao-jogo { --base-estante: #36556a; --base-escura: #1d3546; --letra-estante: #fff4d2; }
+.estante-catalogo .cartao-jogo-botao { color: var(--letra-estante); }
+.estante-catalogo .cartao-jogo .midia-palco {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(195px, 18vw, 252px);
+  background: radial-gradient(ellipse at 50% 45%, #234659, #082030 72%);
+}
+.estante-catalogo .cartao-jogo .midia-palco::before {
+  content: '';
+  position: absolute;
+  inset: 60% 0 -1px;
+  background: linear-gradient(160deg, var(--base-estante) 25%, var(--base-escura));
+  clip-path: polygon(12% 0, 100% 0, 91% 100%, 0 100%);
+  z-index: -1;
+}
+.estante-catalogo .cartao-jogo .midia { scale: 1.15; }
+.estante-catalogo .cartao-jogo-corpo {
+  background: var(--base-estante);
+  padding: .75rem 1rem 1rem;
+}
+.estante-catalogo .cartao-jogo-plataforma,
+.estante-catalogo .cartao-jogo-generos,
+.estante-catalogo .cartao-jogo-corpo .preco,
+.estante-catalogo .estoque-zerado { color: inherit; }
+.estante-ver-jogo { display: none; }
+.estante-catalogo .estante-ver-jogo { display: block; margin-top: .5rem; font-weight: 800; }
+.estante-catalogo .comparar-cartao { margin: .55rem .7rem; }
+.estante-catalogo .comparar-cartao[aria-pressed="true"] { color: #142638; }
+.estante-catalogo .vazio { color: var(--marinho); }
+.estante-catalogo .colecao-vitrine { border-color: #4b6776; }
+.estante-catalogo .colecao-destaque-link { color: var(--estante-creme); }
+.estante-catalogo .colecao-seletores button { background: #102b3d; border-color: #486777; color: var(--estante-creme); }
+.estante-catalogo .colecao-seletores button strong { color: #ffbe71; }
+
+.estante-detalhe .detalhe-dados {
+  color: #17222d;
+  background: #ffeab4;
+  border-color: #e2a64c;
+  box-shadow: .55rem .55rem 0 #0e3041;
+  border-radius: .25rem 1.25rem .25rem .25rem;
+}
+.estante-detalhe .detalhe-dados h1 {
+  padding-bottom: .55rem;
+  border-bottom: 5px double #c23f2a;
+}
+.estante-detalhe .detalhe-dados dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem .75rem; }
+.estante-detalhe .detalhe-dados dt,
+.estante-detalhe .detalhe-dados dd { margin: 0; }
+.estante-detalhe .inspecao, .estante-catalogo .inspecao { border-color: #365564; }
+.estante-detalhe .inspecao-cenario, .estante-catalogo .inspecao-cenario {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 42% 39%, #254759, #061c2b 72%);
+  overflow: hidden;
+}
+.estante-detalhe .inspecao-cenario::before,
+.estante-catalogo .inspecao-cenario::before {
+  position: absolute;
+  content: '';
+  inset: 12% -22% 10% 43%;
+  background: linear-gradient(158deg, transparent 36%, #be3e27 36% 43%, #e8ae3b 43% 52%, transparent 52%);
+  transform: rotate(-9deg);
+  opacity: .82;
+  z-index: -1;
+}
+.inspecao-pedestal { display: none; }
+.estante-detalhe .inspecao-pedestal, .estante-catalogo .inspecao-pedestal {
+  display: block;
+  position: absolute;
+  inset: 63% 5% 7%;
+  clip-path: polygon(14% 0, 100% 0, 84% 100%, 0 100%);
+  background: linear-gradient(180deg, #e9a142 0 53%, #aa6426 54% 100%);
+  z-index: -1;
+}
+.estante-detalhe .cenario-corrida .inspecao-pedestal, .estante-catalogo .cenario-corrida .inspecao-pedestal {
+  inset: 57% 4% 8%;
+  border-radius: 50%;
+  clip-path: none;
+  background: radial-gradient(ellipse at center, transparent 43%, #e6a337 44% 56%, #a83125 57% 66%, transparent 67%);
+}
+.estante-detalhe .cenario-espaco .inspecao-pedestal,
+.estante-catalogo .cenario-espaco .inspecao-pedestal { background: linear-gradient(180deg, #536976 0 53%, #294154 54% 100%); }
+.estante-detalhe .cenario-jardim .inspecao-pedestal,
+.estante-catalogo .cenario-jardim .inspecao-pedestal { background: linear-gradient(180deg, #70874e 0 53%, #425538 54% 100%); }
+
+.modo-dev {
+  position: fixed;
+  z-index: 1050;
+  inset: auto 1rem 1rem auto;
+  width: min(calc(100% - 2rem), 385px);
+  max-height: min(67svh, 620px);
+  overflow: auto;
+  padding: .85rem;
+  background: #0a2537;
+  border: 2px solid #ffcb54;
+  border-radius: .4rem;
+  color: #fff4dc;
+  box-shadow: 0 8px 26px #0007;
+}
+.modo-dev header { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.modo-dev header strong { font-size: 1.25rem; color: #ffcb54; }
+.dev-fluxo { border-block: 1px solid #496572; padding: .6rem 0; margin: .6rem 0; }
+.modo-dev details p { margin-top: .45rem; }
+.modo-dev ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.dev-nota { display: grid; gap: .2rem; width: 100%; padding: .55rem; text-align: left; color: #fff4dc; background: #18384a; border: 1px solid #47606d; border-radius: .25rem; }
+.dev-nota[aria-pressed="true"] { border-color: #ffcb54; }
+.dev-nota strong { color: #ffcb54; }
+.dev-alvo { outline: 3px solid #ffb720 !important; outline-offset: 4px; }
+@media (max-width: 680px) {
+  .estante-catalogo .cartao-jogo .midia { scale: 1; }
+  .estante-detalhe .detalhe-dados dl { grid-template-columns: 1fr; }
+  .modo-dev { inset: auto .5rem .5rem; width: auto; max-height: 42svh; }
+}
+.preco-demonstracao { display: block; color: #573f25; font: 600 .83rem "Barlow", system-ui, sans-serif; }
+
+.inspecao-miniatura { display: none; }
+.estante-detalhe :is(.cenario-corrida, .cenario-espaco, .cenario-floresta, .cenario-jardim) .inspecao-miniatura {
+  position: absolute;
+  display: block;
+  width: clamp(64px, 19%, 155px);
+  aspect-ratio: 1;
+  bottom: 7%;
+  right: 10%;
+  background: url('/imagens/miniaturas-estante.webp') 0 center / 300% 100% no-repeat;
+  filter: drop-shadow(5px 8px 6px #03141c85);
+  pointer-events: none;
+}
+.estante-detalhe .cenario-corrida .inspecao-miniatura {
+  right: auto;
+  left: 12%;
+  bottom: 8%;
+  animation: corrida-vitrine 650ms ease-out both;
+}
+.estante-detalhe .cenario-espaco .inspecao-miniatura { background-position: 50% center; }
+.estante-detalhe :is(.cenario-floresta, .cenario-jardim) .inspecao-miniatura { background-position: 100% center; }
+
+@keyframes corrida-vitrine {
+  from { transform: translateX(-45%); }
+  to { transform: translateX(0); }
+}
+.dev-alvo:not(.filtros-colecao) { position: relative; }
+.dev-alvo::after {
+  content: '↓';
+  position: absolute;
+  inset: -.85rem auto auto .65rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  background: #ffb720;
+  color: #102838;
+  border-radius: 50%;
+  font: 800 1.25rem/1.65rem system-ui, sans-serif;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}

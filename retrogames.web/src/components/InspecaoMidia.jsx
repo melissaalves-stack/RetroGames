@@ -21,8 +21,9 @@ export default function InspecaoMidia({ jogo, compacto = false }) {
   }
 
   return (
-    <section className={`inspecao ${compacto ? 'inspecao-compacta' : ''}`} aria-label="Inspecionar mídia do jogo">
+    <section className={`inspecao ${compacto ? 'inspecao-compacta' : ''}`} aria-label="Inspecionar mídia do jogo" data-dev="midia">
       <div className={`inspecao-cenario cenario-${cenarioJogo(jogo)}`}>
+        <span className="inspecao-pedestal" aria-hidden="true" />
         <div className="inspecao-palco"
           role="group" aria-label="Arraste ou use as setas para girar" tabIndex={0}
           onKeyDown={girarComTeclado}
@@ -39,6 +40,7 @@ export default function InspecaoMidia({ jogo, compacto = false }) {
             <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} aberto={aberto} interativa />
           </div>
         </div>
+        <span className="inspecao-miniatura" aria-hidden="true" />
       </div>
       <div className="inspecao-controles">
         <span>↔ Arraste para girar</span>

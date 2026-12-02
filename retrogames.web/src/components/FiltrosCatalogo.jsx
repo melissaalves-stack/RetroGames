@@ -20,7 +20,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, colecao, aoF
   }
 
   return (
-    <form className={`filtros ${colecao ? "filtros-colecao" : ""}`} onSubmit={enviarBusca}>
+    <form className={`filtros ${colecao ? "filtros-colecao" : ""}`} onSubmit={enviarBusca} data-dev="filtros">
       <div>
         <label htmlFor="busca" className="form-label">Buscar</label>
         <div className="input-group">

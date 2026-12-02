@@ -21,18 +21,18 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
 
   const jogo = resultado?.id === id ? resultado.jogo : null
   return (
-    <main className="container pagina-detalhe">
+    <main className="container pagina-detalhe estante-detalhe">
       <Link to={local.state?.origem ?? '/catalogo'}>← Voltar ao catálogo</Link>
       {resultado?.id !== id && <p role="status">Carregando jogo…</p>}
       {resultado?.id === id && resultado.erro && <p role="alert">{resultado.erro}</p>}
       {jogo && (
         <div className="detalhe-grade">
           <InspecaoMidia key={id} jogo={jogo} />
-          <div className="detalhe-dados">
+          <div className="detalhe-dados" data-dev="compra">
             <span>{jogo.nomePlataforma} · {jogo.anoLancamento}</span>
             <h1>{jogo.nome}</h1>
             <p>{jogo.descricao}</p>
-            <p className="preco">{formatarPreco(jogo.preco)}</p>
+            <p className="preco">{formatarPreco(jogo.preco)} <small className="preco-demonstracao">Preço de demonstração</small></p>
             <dl>
               <dt>Mídia</dt><dd>{tipoMidia(jogo.nomePlataforma)}</dd>
               <dt>Condição</dt><dd>{jogo.descricaoCondicao}</dd>

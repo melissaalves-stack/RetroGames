@@ -133,6 +133,12 @@ O `npm ci` é necessário na primeira vez e quando o `package-lock.json` mudar. 
 
 Abra [RetroGames](http://localhost:5173) e entre com o administrador do `.env` ou explore como visitante. O [Swagger](http://localhost:5080/swagger) fica disponível durante o desenvolvimento. O Vite encaminha `/api` à porta 5080. O navegador usa a mesma origem para o site e para o cookie de sessão.
 
+## Apresentação ao professor
+
+Ative **Modo Dev** no rodapé. Navegue pelas telas e clique nas notas para apontar os elementos reais. O painel acompanha a navegação e explica a stack, o caminho da requisição e as regras de negócio.
+
+Os preços são demonstrativos. Consulte a [pesquisa de preços](docs/PRECOS.md) para ver a amostra de anúncios, resultados e limites da comparação.
+
 ## Fluxos para demonstrar
 
 - Abra a Coleção Romário, aplique os filtros e compartilhe a URL. Selecione um jogo e arraste a mídia para girar ou use as setas do teclado dentro da área de inspeção. Para discos, use Abrir estojo.

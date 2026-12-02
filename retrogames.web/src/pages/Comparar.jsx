@@ -51,7 +51,7 @@ export default function Comparar({ ids, definirIds, adicionar }) {
       {resultado?.erro && <p role="alert">{resultado.erro}</p>}
       {resultado?.jogos && (
         <>
-          <div className="comparar-vitrine">
+          <div className="comparar-vitrine" data-dev="comparacao">
             {selecionados.map((jogo, indice) => (
               <section key={indice} className="comparar-peca" aria-label={`Jogo ${indice + 1}`}>
                 <label className="form-label" htmlFor={`comparar-jogo-${indice}`}>Jogo {indice + 1}</label>

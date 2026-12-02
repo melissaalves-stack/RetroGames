@@ -54,7 +54,7 @@ export default function Quiz() {
 
   return (
     <main className="experiencia-pagina quiz-pagina">
-      <header className="quiz-cabecalho">
+      <header className="quiz-cabecalho" data-dev="quiz">
         <h1 className="titulo-secao">Qual é o seu jogo perfeito?</h1>
         <p>Quatro escolhas para descobrir o que jogar.</p>
       </header>

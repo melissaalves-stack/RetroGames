@@ -85,8 +85,8 @@ function Catalogo({ comparacao, alternarComparacao }) {
   }
 
   return (
-    <main className={`container catalogo ${colecao ? "colecao-romario" : ""}`} id="catalogo">
-      <header className="catalogo-titulo">
+    <main className={`container catalogo estante-catalogo ${colecao ? "colecao-romario" : ""}`} id="catalogo">
+      <header className="catalogo-titulo" data-dev="catalogo">
         <div>
           <h1 className="titulo-secao">{colecao ? NOME_GENERO_PROFESSOR : 'Catálogo'}</h1>
           {pagina && !carregando && <p className="contador">{pagina.totalItens} {pagina.totalItens === 1 ? 'jogo encontrado' : 'jogos encontrados'}</p>}

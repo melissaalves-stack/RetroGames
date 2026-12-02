@@ -34,6 +34,7 @@ function CartaoJogo({ jogo, selecionado, alternarComparacao }) {
               <span className="estoque">{jogo.estoque} em estoque</span>
             )}
           </div>
+          <span className="estante-ver-jogo">Ver jogo →</span>
         </div>
       </Link>
       {alternarComparacao && (

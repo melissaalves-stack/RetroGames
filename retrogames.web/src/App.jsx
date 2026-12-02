@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import ModoDev from './components/ModoDev'
 import BarraNavegacao from './components/BarraNavegacao'
 import Catalogo from './pages/Catalogo'
 import DetalheJogo from './pages/DetalheJogo'
@@ -20,7 +21,7 @@ function Sessao({ usuario, administrador = false }) {
   if (administrador && !usuario.ehAdministrador) return <Navigate to="/" replace />
 
   return (
-    <main className="container administracao">
+    <main className="container administracao" data-dev={administrador ? "administracao" : "pedido"}>
       {administrador && <nav className="d-flex gap-3 mb-4" aria-label="Administração">
         <Link to="/admin/jogos">Jogos</Link>
         <Link to="/admin/plataformas">Plataformas</Link>
@@ -34,6 +35,7 @@ function Sessao({ usuario, administrador = false }) {
 
 export default function App() {
   const [usuario, definirUsuario] = useState()
+  const [modoDev, definirModoDev] = useState(false)
   const [erro, definirErro] = useState('')
   const [itens, definirItens] = useState([])
   const [comparacao, definirComparacao] = useState([null, null])
@@ -115,7 +117,14 @@ export default function App() {
         </Route>
         <Route path="*" element={<main className="container py-5"><h1>Página não encontrada</h1><Link to="/catalogo">Voltar ao catálogo</Link></main>} />
       </Routes>
-      <footer className="rodape"><div className="container">© {new Date().getFullYear()} RetroGames</div></footer>
+      <footer className="rodape">
+        <div className="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span>© {new Date().getFullYear()} RetroGames</span>
+          <button type="button" className="btn btn-sm btn-outline-light" aria-pressed={modoDev}
+            onClick={() => definirModoDev(!modoDev)}>Modo Dev</button>
+        </div>
+      </footer>
+      {modoDev && <ModoDev fechar={() => definirModoDev(false)} />}
     </>
   )
 }

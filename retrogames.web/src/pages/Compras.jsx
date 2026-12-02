@@ -26,7 +26,7 @@ export function Cadastro() {
 
   return (
     <main className="container pagina-login">
-      <form className="painel-formulario" onSubmit={cadastrar}>
+      <form className="painel-formulario" data-dev="sessao" onSubmit={cadastrar}>
         <h1>Criar conta</h1>
         {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
         <label className="form-label">Nome<input name="nome" className="form-control" autoComplete="name" required maxLength={100} /></label>
@@ -58,7 +58,7 @@ export function Carrinho({ itens, ajustar, limpar, usuario }) {
   }
 
   return (
-    <main className="container administracao">
+    <main className="container administracao" data-dev="pedido">
       <h1>Carrinho</h1>
       {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
       {!itens.length ? <p>Seu carrinho está vazio. <Link to="/catalogo">Ver catálogo</Link></p> : (
