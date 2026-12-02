@@ -7,7 +7,6 @@ export default function BarraNavegacao({ usuario, sair, quantidade, comparados }
         <Link className="logo" to="/">RetroGames</Link>
         <div className="d-flex flex-wrap gap-3 align-items-center">
           <Link to="/catalogo">Catálogo</Link>
-          <Link to="/catalogo?colecao=romario">Coleção Romário</Link>
           <Link to="/quiz">Quiz</Link>
           <Link to="/comparar">Comparar{comparados > 0 ? ` (${comparados})` : ''}</Link>
           <Link to="/carrinho">Carrinho ({quantidade})</Link>

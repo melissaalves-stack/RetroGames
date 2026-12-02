@@ -1,13 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
-import { formatarPreco, NOME_GENERO_PROFESSOR } from '../utils/formatacao'
+import { formatarPreco } from '../utils/formatacao'
 import CapaCartucho from './CapaCartucho'
 import SeloCondicao from './SeloCondicao'
 
 function CartaoJogo({ jogo, selecionado, alternarComparacao }) {
   const local = useLocation()
   const esgotado = jogo.estoque === 0
-  const daColecao = jogo.nomesGeneros.includes(NOME_GENERO_PROFESSOR)
-  const generos = jogo.nomesGeneros.filter((g) => g !== NOME_GENERO_PROFESSOR)
+  const generos = jogo.nomesGeneros
 
   return (
     <article className={`cartao-jogo h-100 ${esgotado ? 'cartao-jogo-esgotado' : ''}`}>
@@ -16,7 +15,6 @@ function CartaoJogo({ jogo, selecionado, alternarComparacao }) {
           <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} />
           <div className="cartao-jogo-selos">
             <SeloCondicao condicao={jogo.descricaoCondicao} />
-            {daColecao && <span className="selo selo-colecao">★ Romário</span>}
           </div>
         </div>
 

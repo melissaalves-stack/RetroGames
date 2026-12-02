@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import CapaCartucho from '../components/CapaCartucho'
 import { listarCatalogoCompleto } from '../services/catalogoService'
-import { formatarPreco, NOME_GENERO_PROFESSOR } from '../utils/formatacao'
+import { formatarPreco } from '../utils/formatacao'
 import { tipoMidia } from '../utils/tipoMidia'
 
 const linhas = [
@@ -10,7 +10,7 @@ const linhas = [
   ['Plataforma', (jogo) => jogo.nomePlataforma],
   ['Mídia', (jogo) => tipoMidia(jogo.nomePlataforma)],
   ['Condição', (jogo) => jogo.descricaoCondicao],
-  ['Gênero', (jogo) => jogo.nomesGeneros.filter((g) => g !== NOME_GENERO_PROFESSOR).join(' · ') || '—'],
+  ['Gênero', (jogo) => jogo.nomesGeneros.join(' · ') || '—'],
   ['Estoque', (jogo) => jogo.estoque || 'Esgotado'],
 ]
 

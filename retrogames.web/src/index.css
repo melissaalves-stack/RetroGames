@@ -38,7 +38,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .cartao-jogo-botao:hover { color: inherit; }
 .cartao-jogo-selos { display: flex; flex-wrap: wrap; gap: .3rem; position: absolute; inset: .6rem .6rem auto; }
 .selo { font-size: .78rem; font-weight: 700; background: var(--marinho); color: #fff; padding: .14rem .45rem; border-radius: .2rem; }
-.selo-colecao { background: #ffe299; color: var(--marinho); }
 .cartao-jogo-corpo { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
 .cartao-jogo-plataforma, .cartao-jogo-generos { font-size: .86rem; color: #534a40; }
 .cartao-jogo-nome { font-size: 1.6rem; margin: .2rem 0; }
@@ -133,17 +132,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .catalogo-titulo .contador { margin: .5rem 0 0; }
 .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); align-items: end; gap: .75rem; padding: .8rem; }
 .filtros > :first-child { grid-column: span 2; }
-.filtros-colecao { position: sticky; top: 1rem; grid-template-columns: minmax(0, 1fr); }
-.filtros-colecao > :first-child { grid-column: auto; }
-.colecao-grade { display: grid; grid-template-columns: minmax(185px, 1fr) minmax(0, 5fr); gap: 1.25rem; align-items: start; }
-.colecao-vitrine { display: grid; grid-template-columns: minmax(0, 3fr) minmax(150px, 1fr); gap: 1rem; }
-.colecao-destaque-link { display: flex; gap: .6rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; padding-top: .7rem; color: var(--marinho); }
-.colecao-destaque-link h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); margin: 0; font-style: italic; }
-.colecao-seletores { display: grid; align-content: start; gap: .55rem; }
-.colecao-seletores button { display: grid; gap: .18rem; text-align: left; background: var(--papel); color: var(--marinho); border: 1px solid var(--linha); border-radius: .35rem; padding: .65rem .8rem; }
-.colecao-seletores button[aria-pressed="true"] { border-color: var(--marinho); box-shadow: inset .3rem 0 #d39b29; }
-.colecao-seletores button span { font-weight: 800; }
-.colecao-seletores button strong { color: var(--vermelho); }
+.filtros-catalogo { position: sticky; top: 1rem; grid-template-columns: minmax(0, 1fr); }
+.filtros-catalogo > :first-child { grid-column: auto; }
+.catalogo-grade { display: grid; grid-template-columns: minmax(185px, 1fr) minmax(0, 5fr); gap: 1.25rem; align-items: start; }
+.catalogo-vitrine { display: grid; grid-template-columns: minmax(0, 3fr) minmax(150px, 1fr); gap: 1rem; }
+.catalogo-destaque-link { display: flex; gap: .6rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; padding-top: .7rem; color: var(--marinho); }
+.catalogo-destaque-link h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); margin: 0; font-style: italic; }
+.catalogo-seletores { display: grid; align-content: start; gap: .55rem; }
+.catalogo-seletores button { display: grid; gap: .18rem; text-align: left; background: var(--papel); color: var(--marinho); border: 1px solid var(--linha); border-radius: .35rem; padding: .65rem .8rem; }
+.catalogo-seletores button[aria-pressed="true"] { border-color: var(--marinho); box-shadow: inset .3rem 0 #d39b29; }
+.catalogo-seletores button span { font-weight: 800; }
+.catalogo-seletores button strong { color: var(--vermelho); }
 .cartao-jogo:has(.comparar-cartao) { display: flex; flex-direction: column; }
 .cartao-jogo:has(.comparar-cartao) .cartao-jogo-botao { flex: 1; height: auto; }
 .comparar-cartao { margin: 0 1rem 1rem; }
@@ -244,9 +243,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .detalhe-dados .btn-primario { width: 100%; }
 
 @media (max-width: 900px) {
-  .colecao-grade, .colecao-vitrine { grid-template-columns: minmax(0, 1fr); }
-  .filtros-colecao { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
-  .colecao-seletores { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
+  .catalogo-grade, .catalogo-vitrine { grid-template-columns: minmax(0, 1fr); }
+  .filtros-catalogo { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+  .catalogo-seletores { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
 }
 @media (max-width: 680px) {
   .abertura, .detalhe-grade { grid-template-columns: minmax(0, 1fr); }
@@ -259,10 +258,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .tabela-comparacao .midia { scale: .95; }
 }
 
-.colecao-seletores button { grid-template-columns: 68px minmax(0, 1fr); align-items: center; }
-.colecao-seletores button .midia-palco { width: 68px; min-height: 54px; height: 54px; padding: 0; background: none; }
-.colecao-seletores button .midia { position: absolute; scale: .43; }
-.colecao-seletores small, .colecao-seletores strong { display: block; }
+.catalogo-seletores button { grid-template-columns: 68px minmax(0, 1fr); align-items: center; }
+.catalogo-seletores button .midia-palco { width: 68px; min-height: 54px; height: 54px; padding: 0; background: none; }
+.catalogo-seletores button .midia { position: absolute; scale: .43; }
+.catalogo-seletores small, .catalogo-seletores strong { display: block; }
 
 .ficha-login { container-type: inline-size; }
 .ficha-login h1 strong {
@@ -352,13 +351,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .midia-palco-estatico .midia-cd:not(.midia-aberta) .midia-frente,
 .midia-palco-estatico .midia-dvd:not(.midia-aberta) .midia-frente { background-color: #333c45; }
 
-.colecao-romario { width: min(95%, 1550px); max-width: none; }
-.colecao-romario .catalogo-titulo { background: var(--marinho); color: var(--creme); padding: clamp(1rem, 3vw, 2rem); border-bottom: 5px solid var(--vermelho); border-radius: .4rem .4rem 0 0; }
-.colecao-romario .contador { color: #f3dfa8; }
-.colecao-romario .filtros-colecao .input-group { display: grid; gap: .35rem; }
-.colecao-romario .filtros-colecao .input-group > * { width: 100%; border-radius: .3rem; margin: 0; }
-.colecao-romario .colecao-vitrine { border-block: 2px solid var(--linha); padding-block: 1rem; }
-.colecao-seletores button .midia-palco-estatico { overflow: visible; }
+.estante-catalogo { width: min(95%, 1550px); max-width: none; }
+.estante-catalogo .catalogo-titulo { background: var(--marinho); color: var(--creme); padding: clamp(1rem, 3vw, 2rem); border-bottom: 5px solid var(--vermelho); border-radius: .4rem .4rem 0 0; }
+.estante-catalogo .contador { color: #f3dfa8; }
+.estante-catalogo .filtros-catalogo .input-group { display: grid; gap: .35rem; }
+.estante-catalogo .filtros-catalogo .input-group > * { width: 100%; border-radius: .3rem; margin: 0; }
+.estante-catalogo .catalogo-vitrine { border-block: 2px solid var(--linha); padding-block: 1rem; }
+.catalogo-seletores button .midia-palco-estatico { overflow: visible; }
 
 .comparar-pagina { max-width: min(95%, 1320px); }
 .comparar-cabecalho { margin-bottom: 1.5rem; }
@@ -450,18 +449,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .fliperama-quiz .botao-voltar-quiz { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 0; }
 .fliperama-quiz:has(.botao-voltar-quiz) { padding-bottom: 0; margin-bottom: 2.5rem; }
 
-.colecao-romario .catalogo-titulo {
+.estante-catalogo .catalogo-titulo {
   background: linear-gradient(122deg, transparent 0 83%, #f6e4bb 83% 84%, #b63224 84% 87%, #e6aa32 87% 89%, transparent 89%), var(--marinho);
 }
-.colecao-romario .inspecao-controles, .pagina-detalhe .inspecao-controles { color: var(--creme); background: var(--marinho); }
-.colecao-romario .inspecao-controles .btn-contorno,
+.estante-catalogo .inspecao-controles, .pagina-detalhe .inspecao-controles { color: var(--creme); background: var(--marinho); }
+.estante-catalogo .inspecao-controles .btn-contorno,
 .pagina-detalhe .inspecao-controles .btn-contorno { --bs-btn-color: var(--creme); --bs-btn-border-color: var(--creme); }
-.colecao-romario .inspecao-compacta .inspecao-objeto .midia { scale: 2.05; }
-.colecao-romario .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.65; }
+.estante-catalogo .inspecao-compacta .inspecao-objeto .midia { scale: 2.05; }
+.estante-catalogo .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.65; }
 @media (max-width: 680px) {
-  .colecao-romario .catalogo-titulo { background: var(--marinho); }
-  .colecao-romario .inspecao-compacta .inspecao-objeto .midia { scale: 1.45; }
-  .colecao-romario .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.15; }
+  .estante-catalogo .catalogo-titulo { background: var(--marinho); }
+  .estante-catalogo .inspecao-compacta .inspecao-objeto .midia { scale: 1.45; }
+  .estante-catalogo .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.15; }
 }
 @media (min-width: 681px) and (max-width: 900px) {
   .comparar-peca .midia-aberta { scale: 1.02; }
@@ -525,10 +524,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .estante-catalogo .comparar-cartao { margin: .55rem .7rem; }
 .estante-catalogo .comparar-cartao[aria-pressed="true"] { color: #142638; }
 .estante-catalogo .vazio { color: var(--marinho); }
-.estante-catalogo .colecao-vitrine { border-color: #4b6776; }
-.estante-catalogo .colecao-destaque-link { color: var(--estante-creme); }
-.estante-catalogo .colecao-seletores button { background: #102b3d; border-color: #486777; color: var(--estante-creme); }
-.estante-catalogo .colecao-seletores button strong { color: #ffbe71; }
+.estante-catalogo .catalogo-vitrine { border-color: #4b6776; }
+.estante-catalogo .catalogo-destaque-link { color: var(--estante-creme); }
+.estante-catalogo .catalogo-seletores button { background: #102b3d; border-color: #486777; color: var(--estante-creme); }
+.estante-catalogo .catalogo-seletores button strong { color: #ffbe71; }
 
 .estante-detalhe .detalhe-dados {
   color: #17222d;
@@ -611,7 +610,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .preco-demonstracao { display: block; color: #573f25; font: 600 .83rem "Barlow", system-ui, sans-serif; }
 
-.dev-alvo:not(.filtros-colecao) { position: relative; }
+.dev-alvo:not(.filtros-catalogo) { position: relative; }
 .dev-alvo::after {
   content: '↓';
   position: absolute;
@@ -670,4 +669,108 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 580px) {
   .inspecao-arte { inset-block: 20% 17%; width: 40%; padding: .3rem; }
   .estante-detalhe .cenario-com-capa .inspecao-objeto .midia-aberta { scale: 1; }
+}
+
+.estante-catalogo .catalogo-vitrine {
+  padding: 1rem;
+  border: 1px solid #4b6776;
+  background: linear-gradient(110deg, #183347, #0a2234);
+  border-radius: .45rem;
+}
+.estante-catalogo .catalogo-destaque-link {
+  padding: .65rem .25rem 0;
+  text-decoration: none;
+}
+.estante-catalogo .catalogo-destaque-link span { color: #ffdb8a; font-weight: 700; }
+.estante-catalogo .cenario-com-capa .inspecao-palco { position: relative; z-index: 2; padding-inline-start: 38%; }
+.estante-catalogo .inspecao-arte { width: 38%; }
+.estante-catalogo .cenario-com-capa .inspecao-pedestal { inset-inline-start: 30%; }
+@media (max-width: 580px) {
+  .estante-catalogo .catalogo-vitrine { padding: .45rem; }
+  .estante-catalogo .cenario-com-capa .inspecao-objeto .midia-aberta { scale: 1.05; }
+}
+
+/* No detalhe, a arte ocupa a página e a peça compartilha o mesmo cenário. */
+.jogo-pagina {
+  --tema-luz: #245267;
+  --tema-acento: #ffcd70;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  flex: 1;
+  min-height: 80svh;
+  background: radial-gradient(ellipse at 25% 28%, var(--tema-luz), #061722 78%);
+  color: #fff3d9;
+}
+.jogo-pagina.tema-floresta, .jogo-pagina.tema-jardim { --tema-luz: #394a2b; --tema-acento: #e2dc8c; }
+.jogo-pagina.tema-corrida { --tema-luz: #672e25; --tema-acento: #ffbe6d; }
+.jogo-pagina.tema-espaco { --tema-luz: #2b395f; --tema-acento: #bbcfff; }
+.jogo-pagina.tema-puzzle { --tema-luz: #47345d; --tema-acento: #e8beff; }
+.jogo-arte-panoramica {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  opacity: .7;
+  user-select: none;
+  pointer-events: none;
+}
+.jogo-pagina::before {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #061722 0%, #06172200 38%), linear-gradient(90deg, #061722ed, #06172238 49%, #0617229c 84%);
+}
+.jogo-pagina::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(147deg, transparent 0 76px, color-mix(in srgb, var(--tema-acento) 8%, transparent) 77px 79px, transparent 80px 155px);
+  pointer-events: none;
+}
+.jogo-conteudo { position: relative; max-width: min(94%, 1520px); }
+.jogo-conteudo > a { color: #fff3d9; }
+.jogo-pagina .jogo-manchete { border-color: #fdf1bc53; }
+.jogo-pagina .jogo-manchete p { color: var(--tema-acento); }
+.jogo-pagina .jogo-manchete h1 { text-shadow: 0 5px 24px #061722d9; }
+.jogo-pagina .inspecao, .jogo-pagina .inspecao-cenario,
+.jogo-pagina .inspecao-controles {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.jogo-pagina .inspecao-cenario { overflow: visible; }
+.jogo-pagina .inspecao-cenario::before { display: none; }
+.jogo-pagina .inspecao-pedestal {
+  inset: 75% 5% 3%;
+  opacity: .64;
+  background: linear-gradient(0deg, #061722, color-mix(in srgb, var(--tema-acento) 54%, #061722));
+  clip-path: ellipse(47% 40% at 50% 52%);
+}
+.jogo-pagina .inspecao-palco { min-height: clamp(240px, 36vw, 440px); }
+.jogo-pagina .inspecao-controles span,
+.jogo-pagina .jogo-fonte-arte {
+  width: fit-content;
+  padding: .25rem .6rem;
+  background: #061722dc;
+  border-radius: .35rem;
+}
+.jogo-pagina .detalhe-dados {
+  color: #fff3d9;
+  background: #091c27ed;
+  border-color: color-mix(in srgb, var(--tema-acento) 64%, #061722);
+  box-shadow: 0 1rem 4rem #04121988;
+}
+.jogo-pagina .detalhe-dados .preco, .jogo-pagina .preco-demonstracao,
+.jogo-pagina .detalhe-dados a:not(.btn) { color: var(--tema-acento); }
+.jogo-pagina .detalhe-dados .btn-contorno { --bs-btn-color: #fff3d9; --bs-btn-border-color: var(--tema-acento); }
+@media (max-width: 680px) {
+  .jogo-arte-panoramica { object-position: 46% top; }
+  .jogo-pagina::before { background: linear-gradient(0deg, #061722 18%, #06172245 61%, #061722c9); }
 }

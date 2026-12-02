@@ -7,7 +7,7 @@ const guias = [
   ]],
   [/^\/catalogo$/, [
     ['filtros', 'Filtros e paginação', 'O React guarda os filtros na URL e o Axios consulta GET /api/Jogo. O repositório usa MySqlConnector e parâmetros SQL para filtrar e paginar no MySQL 8.'],
-    ['catalogo', 'Coleção e catálogo público', 'O gênero Coleção Romário identifica os jogos da coleção. A API exclui os títulos inativos das consultas públicas.'],
+    ['catalogo', 'Catálogo público', 'A API exclui os títulos inativos das consultas públicas. Os resultados abastecem a vitrine e a listagem paginada.'],
   ]],
   [/^\/jogos\//, [
     ['midia', 'Inspeção da mídia', 'Eventos de ponteiro e teclado controlam a rotação. Faces, arestas e o estojo são montados com transformações CSS 3D.'],

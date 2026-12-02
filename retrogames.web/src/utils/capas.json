@@ -78,5 +78,9 @@
   "Mega Drive|Virtual Racing (Inativo)": {
     "arquivo": "/imagens/capas/20.webp",
     "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Virtua Racing (USA).png"
+  },
+  "Mega Drive|Altered Beast": {
+    "arquivo": "/imagens/capas/altered-beast.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Altered Beast (USA, Europe).png"
   }
 }

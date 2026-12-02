@@ -1,12 +1,13 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
+import capas from '../utils/capas.json'
 import CapaCartucho from '../components/CapaCartucho'
 import CartaoJogo from '../components/CartaoJogo'
 import InspecaoMidia from '../components/InspecaoMidia'
 import FiltrosCatalogo from '../components/FiltrosCatalogo'
 import Paginacao from '../components/Paginacao'
 import { listarCondicoes, listarGeneros, listarJogos, listarPlataformas } from '../services/catalogoService'
-import { formatarPreco, NOME_GENERO_PROFESSOR } from '../utils/formatacao'
+import { formatarPreco } from '../utils/formatacao'
 
 const TAMANHO_PAGINA = 12
 
@@ -32,24 +33,12 @@ function Catalogo({ comparacao, alternarComparacao }) {
   const [generos, setGeneros] = useState([])
   const [condicoes, definirCondicoes] = useState([])
   const [idDestaque, definirIdDestaque] = useState(null)
-  const [carregandoColecoes, definirCarregandoColecoes] = useState(true)
-  const [erroColecao, definirErroColecao] = useState(null)
-  const colecao = parametros.get('colecao') === 'romario'
-  const generoProfessor = generos.find((g) => g.nome === NOME_GENERO_PROFESSOR)
-  const idColecao = colecao ? generoProfessor?.id : undefined
-
   // Plataformas e gêneros alimentam os filtros; carregam uma vez só.
   useEffect(() => {
     let ativo = true
     listarPlataformas().then((lista) => { if (ativo) setPlataformas(lista) }).catch(() => {})
     listarCondicoes().then((lista) => { if (ativo) definirCondicoes(lista) }).catch(() => {})
-    listarGeneros().then((lista) => {
-      if (ativo) setGeneros(lista)
-    }).catch((erro) => {
-      if (ativo) definirErroColecao(erro.message)
-    }).finally(() => {
-      if (ativo) definirCarregandoColecoes(false)
-    })
+    listarGeneros().then((lista) => { if (ativo) setGeneros(lista) }).catch(() => {})
     return () => {
       ativo = false
     }
@@ -57,22 +46,25 @@ function Catalogo({ comparacao, alternarComparacao }) {
 
   // Recarrega os jogos sempre que o filtro muda.
   useEffect(() => {
-    if (colecao && !idColecao) return
     let ativo = true
-    listarJogos({ ...filtro, idGenero: idColecao ?? filtro.idGenero, tamanhoPagina: TAMANHO_PAGINA })
+    listarJogos({ ...filtro, tamanhoPagina: TAMANHO_PAGINA })
       .then((pagina) => ativo && setResultado({ filtro, pagina, erro: null }))
       .catch((erro) => ativo && setResultado({ filtro, pagina: null, erro: erro.message }))
     return () => {
       ativo = false
     }
-  }, [filtro, colecao, idColecao])
+  }, [filtro])
 
   const carregando = resultado.filtro !== filtro
   const pagina = carregando ? null : resultado.pagina
-  const destaque = pagina?.itens.find((jogo) => jogo.id === idDestaque) ?? pagina?.itens[0]
+  const exibidos = pagina?.itens ?? []
+  const fichaCapa = (jogo) => capas[`${jogo.nomePlataforma}|${jogo.nome}`]
+  const comArte = exibidos.filter(fichaCapa)
+  const seletores = [...comArte, ...exibidos.filter((jogo) => !fichaCapa(jogo))].slice(0, 4)
+  const destaque = seletores.find((jogo) => jogo.id === idDestaque) ?? seletores[0]
 
   function salvarFiltro(dados) {
-    definirParametros(Object.fromEntries(Object.entries({ ...dados, colecao: colecao ? "romario" : "" }).filter(([, valor]) => valor)), { replace: true })
+    definirParametros(Object.fromEntries(Object.entries(dados).filter(([, valor]) => valor)), { replace: true })
   }
 
   function aplicarFiltro(mudancas) {
@@ -85,31 +77,29 @@ function Catalogo({ comparacao, alternarComparacao }) {
   }
 
   return (
-    <main className={`container catalogo estante-catalogo ${colecao ? "colecao-romario" : ""}`} id="catalogo">
+    <main className="container catalogo estante-catalogo" id="catalogo">
       <header className="catalogo-titulo" data-dev="catalogo">
         <div>
-          <h1 className="titulo-secao">{colecao ? NOME_GENERO_PROFESSOR : 'Catálogo'}</h1>
+          <h1 className="titulo-secao">Catálogo</h1>
           {pagina && !carregando && <p className="contador">{pagina.totalItens} {pagina.totalItens === 1 ? 'jogo encontrado' : 'jogos encontrados'}</p>}
         </div>
-        {!colecao && <Link className="btn btn-contorno" to="/catalogo?colecao=romario">Coleção Romário</Link>}
       </header>
-      <div className={colecao ? 'colecao-grade' : undefined}>
+      <div className="catalogo-grade">
         <FiltrosCatalogo key={filtro.busca + filtro.precoMaximo} filtro={filtro}
           plataformas={plataformas} generos={generos} condicoes={condicoes}
-          colecao={colecao} aoFiltrar={aplicarFiltro} />
+          aoFiltrar={aplicarFiltro} />
         <div>
-        {colecao && !carregandoColecoes && !idColecao && <p role="status">{erroColecao ?? "Coleção Romário indisponível. Confira a carga de dados do catálogo."}</p>}
-        {colecao && destaque && !carregando && (
-          <div className="colecao-vitrine mb-4">
+        {destaque && (
+          <div className="catalogo-vitrine mb-4">
             <div>
-              <InspecaoMidia key={destaque.id} jogo={destaque} compacto />
-              <Link to={`/jogos/${destaque.id}`} state={{ origem: local.pathname + local.search + '#catalogo' }} className="colecao-destaque-link">
+              <InspecaoMidia key={destaque.id} jogo={destaque} capa={fichaCapa(destaque)} compacto />
+              <Link to={`/jogos/${destaque.id}`} state={{ origem: local.pathname + local.search + '#catalogo' }} className="catalogo-destaque-link">
                 <h2>{destaque.nome}</h2>
                 <span>{formatarPreco(destaque.preco)} · Ver jogo →</span>
               </Link>
             </div>
-            <div className="colecao-seletores" aria-label="Jogos em destaque">
-              {pagina.itens.slice(0, 4).map((jogo) => (
+            <div className="catalogo-seletores" aria-label="Jogos em destaque">
+              {seletores.map((jogo) => (
                 <button key={jogo.id} type="button" aria-pressed={destaque.id === jogo.id}
                   onClick={() => definirIdDestaque(jogo.id)}>
                   <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} />
@@ -124,7 +114,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
           <div className="alert alert-danger mt-4" role="alert">{resultado.erro}</div>
         )}
 
-        {!pagina && carregando && (!colecao || carregandoColecoes || idColecao) && (
+        {!pagina && carregando && (
           <div className="row g-4 mt-1">
             {Array.from({ length: 8 }, (_, i) => (
               <div key={i} className="col-12 col-sm-6 col-lg-4 col-xl-3">

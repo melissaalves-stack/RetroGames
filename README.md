@@ -1,6 +1,6 @@
 # RetroGames
 
-Loja didática de jogos retrô em mídia física. A abertura oferece login e entrada como visitante. O catálogo público inclui a Coleção Romário, busca, filtros, quiz, comparação e inspeção interativa de cartuchos e estojos. A administração permite manter jogos, plataformas e gêneros e gerenciar pedidos.
+Loja didática de jogos retrô em mídia física. A abertura oferece login e entrada como visitante. O catálogo público inclui uma vitrine interativa, busca, filtros, quiz, comparação e inspeção interativa de cartuchos e estojos. A administração permite manter jogos, plataformas e gêneros e gerenciar pedidos.
 
 ## Rodar localmente
 
@@ -141,7 +141,7 @@ Os preços são demonstrativos. Consulte a [pesquisa de preços](docs/PRECOS.md)
 
 ## Fluxos para demonstrar
 
-- Abra a Coleção Romário, aplique os filtros e compartilhe a URL. Selecione um jogo e arraste a mídia para girar ou use as setas do teclado dentro da área de inspeção. Para discos, use Abrir estojo.
+- Abra o catálogo, aplique os filtros e compartilhe a URL. Selecione um jogo e arraste a mídia para girar ou use as setas do teclado dentro da área de inspeção. Para discos, use Abrir estojo.
 - Abra o quiz para receber até três recomendações disponíveis dentro do orçamento escolhido. Em Comparar, selecione dois jogos para ver preço, plataforma, condição, mídia, gênero e estoque lado a lado.
 - Entre com o administrador do `.env` e experimente incluir, alterar e desativar jogos, manter plataformas e gêneros e alterar a situação de pedidos.
 - Crie uma conta de cliente, adicione um jogo disponível ao carrinho e finalize. O pedido registra o preço da compra. O estoque só é baixado se todos os itens do pedido puderem ser atendidos.
@@ -153,6 +153,6 @@ Os preços são demonstrativos. Consulte a [pesquisa de preços](docs/PRECOS.md)
 - `RetroGames.Services` aplica as regras e conduz as transações de cadastro de jogos e compras.
 - `RetroGames.WebApi` contém controllers, validação, sessão por cookie e envelopes.
 - `retrogames.web/src/pages` contém as páginas React. A inspeção usa eventos de ponteiro e transformações CSS.
-- `retrogames.web/src/utils/capas.json` registra as fontes e edições das capas de referência da Coleção Romário. As capas ilustram as edições e os modelos de mídia são representações visuais.
+- `retrogames.web/src/utils/capas.json` registra as fontes e edições das capas de referência do catálogo. As capas ilustram as edições e os modelos de mídia são representações visuais.
 
 Execute `dotnet test` na raiz e `npm run lint` e `npm run build` em `retrogames.web`.

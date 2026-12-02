@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, colecao, aoFiltrar }) {
+function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, aoFiltrar }) {
   // O texto da busca só é aplicado ao enviar o formulário, para não
   // chamar a API a cada tecla digitada.
   const [textoBusca, setTextoBusca] = useState(filtro.busca)
@@ -20,7 +20,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, colecao, aoF
   }
 
   return (
-    <form className={`filtros ${colecao ? "filtros-colecao" : ""}`} onSubmit={enviarBusca} data-dev="filtros">
+    <form className="filtros filtros-catalogo" onSubmit={enviarBusca} data-dev="filtros">
       <div>
         <label htmlFor="busca" className="form-label">Buscar</label>
         <div className="input-group">
@@ -51,7 +51,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, colecao, aoF
         </select>
       </div>
 
-      {!colecao && <div>
+      <div>
         <label htmlFor="genero" className="form-label">Gênero</label>
         <select
           id="genero"
@@ -64,7 +64,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, colecao, aoF
             <option key={g.id} value={g.id}>{g.nome}</option>
           ))}
         </select>
-      </div>}
+      </div>
 
       <div>
         <label htmlFor="condicao" className="form-label">Condição</label>

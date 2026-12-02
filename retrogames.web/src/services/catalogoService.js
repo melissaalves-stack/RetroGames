@@ -1,6 +1,9 @@
 import api, { lerDados } from './api'
 import { normalizarAcentosCatalogo } from '../utils/acentosCatalogo'
 
+// O marcador legado permanece nos bancos que já receberam a carga original.
+const generoVisivel = (nome) => nome !== 'Coleção Romário'
+
 // GET /api/Jogo?busca=&idPlataforma=&idGenero=&pagina=&tamanhoPagina=
 // Devolve { itens, pagina, tamanhoPagina, totalItens, totalPaginas }.
 export function listarJogos({ busca, idPlataforma, idGenero, idCondicaoJogo, precoMaximo, pagina, tamanhoPagina, incluirInativos }) {
@@ -11,12 +14,18 @@ export function listarJogos({ busca, idPlataforma, idGenero, idCondicaoJogo, pre
   if (idCondicaoJogo) params.idCondicaoJogo = idCondicaoJogo
   if (precoMaximo !== '' && precoMaximo != null) params.precoMaximo = precoMaximo
 
-  return lerDados(api.get('/Jogo', { params })).then(normalizarAcentosCatalogo)
+  return lerDados(api.get('/Jogo', { params })).then(normalizarAcentosCatalogo).then((pagina) => ({
+    ...pagina,
+    itens: pagina.itens.map((jogo) => ({ ...jogo, nomesGeneros: jogo.nomesGeneros.filter(generoVisivel) })),
+  }))
 }
 
 // GET /api/Jogo/{id}
 export function buscarJogo(id) {
-  return lerDados(api.get(`/Jogo/${id}`)).then(normalizarAcentosCatalogo)
+  return lerDados(api.get(`/Jogo/${id}`)).then(normalizarAcentosCatalogo).then((jogo) => ({
+    ...jogo,
+    generos: jogo.generos.filter(({ nome }) => generoVisivel(nome)),
+  }))
 }
 
 // GET /api/Plataforma
@@ -26,7 +35,7 @@ export function listarPlataformas() {
 
 // GET /api/Genero
 export function listarGeneros() {
-  return lerDados(api.get('/Genero')).then(normalizarAcentosCatalogo)
+  return lerDados(api.get('/Genero')).then(normalizarAcentosCatalogo).then((lista) => lista.filter(({ nome }) => generoVisivel(nome)))
 }
 
 export const autenticacaoApi = {
