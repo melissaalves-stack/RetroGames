@@ -305,11 +305,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .abertura {
   max-width: none;
   grid-template-columns: minmax(0, 1.62fr) minmax(340px, 1fr);
-  background: radial-gradient(ellipse at 66% 78%, #25445a, transparent 45%), #062238;
+  background: linear-gradient(180deg, #00192e, #00162a 34%, #011d36 67%, #01213f);
 }
-.abertura-vitrine { object-position: 57% center; aspect-ratio: auto; }
+.abertura-vitrine {
+  object-position: 57% center;
+  aspect-ratio: auto;
+  mask-image: linear-gradient(90deg, #000 0 95%, transparent 100%);
+}
 .ficha-login { width: min(85%, 590px); justify-self: center; }
-.ficha-login::after { background-image: radial-gradient(circle at 50% 100%, #102d42 0 .29rem, transparent .32rem); }
+.ficha-login::after { background-image: radial-gradient(circle at 50% 100%, #00192e 0 .29rem, transparent .32rem); }
 
 /* A face em repouso só usa transformações 2D para evitar cruzar o plano do palco. */
 .midia-palco-estatico { perspective: none; transform-style: flat; overflow: hidden; }
@@ -416,7 +420,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 @media (max-width: 680px) {
   .abertura { grid-template-columns: minmax(0, 1fr); }
-  .abertura-vitrine { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; max-height: none; }
+  .abertura-vitrine { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; max-height: none; mask-image: none; }
   .ficha-login { width: min(92%, 510px); }
   .comparar-peca { padding: .45rem; }
   .comparar-peca .midia { scale: .7; }
