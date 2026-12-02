@@ -1,4 +1,4 @@
-﻿using MySqlConnector;
+using MySqlConnector;
 using RetroGames.Model.Model;
 
 namespace RetroGames.Repository;
@@ -7,6 +7,8 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
 {
     public async Task<(List<Jogo> Itens, int Total)> ListarAsync(string? busca, int? idPlataforma, List<int>? idsJogos, bool incluirInativos, int pagina, int tamanhoPagina)
     {
+        if (idsJogos is { Count: 0 }) return ([], 0);
+
         await using var conexao = await CriarConexaoAsync();
 
         var OndeClauses = new List<string>();
@@ -24,26 +26,26 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
         }
         if (idsJogos != null && idsJogos.Count > 0)
         {
-            OndeClauses.Add($"co_seq_jogo IN ({string.Join(",", idsJogos)})");
+            OndeClauses.Add($"co_seq_jogo IN ({string.Join(",", idsJogos.Select((_, indice) => $"@jogo{indice}"))})");
         }
 
         var filtroSql = OndeClauses.Count > 0 ? " WHERE " + string.Join(" AND ", OndeClauses) : "";
 
         var sqlTotal = "SELECT COUNT(*) FROM tb_jogo" + filtroSql;
         await using var cmdTotal = CriarComando(conexao, sqlTotal);
-        AdicionarParametrosFiltro(cmdTotal, busca, idPlataforma);
+        AdicionarParametrosFiltro(cmdTotal, busca, idPlataforma, idsJogos);
         var total = Convert.ToInt32(await cmdTotal.ExecuteScalarAsync());
 
-        var offset = (pagina - 1) * tamanhoPagina;
+        var offset = (pagina - 1L) * tamanhoPagina;
         var sqlListar = $@"SELECT co_seq_jogo, no_jogo, ds_jogo, nu_ano_lancamento, vl_preco, qt_estoque, 
                                   st_ativo, dt_cadastro, co_plataforma, co_condicao_jogo 
                            FROM tb_jogo
                            {filtroSql}
-                           ORDER BY no_jogo
+                           ORDER BY no_jogo, co_seq_jogo
                            LIMIT @tamanhoPagina OFFSET @offset";
 
         await using var cmdListar = CriarComando(conexao, sqlListar);
-        AdicionarParametrosFiltro(cmdListar, busca, idPlataforma);
+        AdicionarParametrosFiltro(cmdListar, busca, idPlataforma, idsJogos);
         AdicionarParametro(cmdListar, "@tamanhoPagina", tamanhoPagina);
         AdicionarParametro(cmdListar, "@offset", offset);
 
@@ -109,8 +111,13 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
         await comando.ExecuteNonQueryAsync();
     }
 
-    private static void AdicionarParametrosFiltro(MySqlCommand comando, string? busca, int? idPlataforma)
+    private static void AdicionarParametrosFiltro(MySqlCommand comando, string? busca, int? idPlataforma, List<int>? idsJogos)
     {
+        if (idsJogos is not null)
+        {
+            for (var indice = 0; indice < idsJogos.Count; indice++)
+                AdicionarParametro(comando, $"@jogo{indice}", idsJogos[indice]);
+        }
         if (!string.IsNullOrWhiteSpace(busca))
         {
             AdicionarParametro(comando, "@busca", $"%{busca}%");
@@ -149,5 +156,19 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
             IdPlataforma = leitor.GetInt32("co_plataforma"),
             IdCondicaoJogo = leitor.GetInt32("co_condicao_jogo")
         };
+    }
+
+    public async Task<bool> BaixarEstoqueAsync(int id, int quantidade, decimal preco)
+    {
+        await using var conexao = await CriarConexaoAsync();
+        await using var comando = CriarComando(conexao, """
+            UPDATE tb_jogo SET qt_estoque = qt_estoque - @quantidade
+            WHERE co_seq_jogo = @id AND st_ativo = TRUE
+              AND qt_estoque >= @quantidade AND vl_preco = @preco
+            """);
+        AdicionarParametro(comando, "@id", id);
+        AdicionarParametro(comando, "@quantidade", quantidade);
+        AdicionarParametro(comando, "@preco", preco);
+        return await comando.ExecuteNonQueryAsync() == 1;
     }
 }

@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Identity;
+using RetroGames.Model.Model;
 using RetroGames.Repository;
 using RetroGames.Services;
 
@@ -9,6 +11,10 @@ public static class InjecaoDependenciaConfig
     {
         services.AddSingleton(new RepositoryConfig { ConnectionString = connectionString });
 
+        services.AddScoped<IPedidoRepository, PedidoRepository>();
+        services.AddScoped<IItemPedidoRepository, ItemPedidoRepository>();
+        services.AddScoped<ISituacaoPedidoRepository, SituacaoPedidoRepository>();
+        services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IPlataformaRepository, PlataformaRepository>();
         services.AddScoped<IJogoRepository, JogoRepository>();
         services.AddScoped<IJogoGeneroRepository, JogoGeneroRepository>();
@@ -21,6 +27,9 @@ public static class InjecaoDependenciaConfig
 
     public static IServiceCollection AddServicosDeNegocio(this IServiceCollection services)
     {
+        services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+        services.AddScoped<IPedidoService, PedidoService>();
+        services.AddScoped<IAutenticacaoService, AutenticacaoService>();
         services.AddScoped<IPlataformaService, PlataformaService>();
         services.AddScoped<IJogoService, JogoService>();
         services.AddScoped<IGeneroService, GeneroService>();

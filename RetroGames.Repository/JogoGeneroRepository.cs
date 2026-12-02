@@ -1,4 +1,4 @@
-﻿using RetroGames.Model.Model;
+using RetroGames.Model.Model;
 
 namespace RetroGames.Repository;
 
@@ -28,8 +28,10 @@ public class JogoGeneroRepository(RepositoryConfig config) : RepositoryBase(conf
         if (idsJogos == null || idsJogos.Count == 0) return [];
 
         await using var conexao = await CriarConexaoAsync();
-        var sql = $"SELECT co_jogo, co_genero FROM tb_jogo_genero WHERE co_jogo IN ({string.Join(",", idsJogos)})";
+        var sql = $"SELECT co_jogo, co_genero FROM tb_jogo_genero WHERE co_jogo IN ({string.Join(",", idsJogos.Select((_, indice) => $"@jogo{indice}"))})";
         await using var comando = CriarComando(conexao, sql);
+        for (var indice = 0; indice < idsJogos.Count; indice++)
+            AdicionarParametro(comando, $"@jogo{indice}", idsJogos[indice]);
         await using var leitor = await comando.ExecuteReaderAsync();
 
         var lista = new List<JogoGenero>();

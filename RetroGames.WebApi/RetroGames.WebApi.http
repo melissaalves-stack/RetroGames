@@ -1,6 +1,14 @@
-@RetroGames.WebApi_HostAddress = http://localhost:5005
+@api = http://localhost:5080/api
 
-GET {{RetroGames.WebApi_HostAddress}}/weatherforecast/
+GET {{api}}/Jogo?pagina=1&tamanhoPagina=12
 Accept: application/json
 
 ###
+
+GET {{api}}/Plataforma
+Accept: application/json
+
+###
+
+GET {{api}}/Autenticacao/eu
+Accept: application/json

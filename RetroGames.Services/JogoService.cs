@@ -32,7 +32,7 @@ public class JogoService : IJogoService
             filtro.Busca,
             filtro.IdPlataforma,
             idsJogos,
-            incluirInativos: false,
+            filtro.IncluirInativos,
             filtro.Pagina,
             filtro.TamanhoPagina);
 
@@ -40,10 +40,10 @@ public class JogoService : IJogoService
         return (detalhes, total);
     }
 
-    public async Task<JogoDetalheServiceModel> BuscarPorIdAsync(int id)
+    public async Task<JogoDetalheServiceModel> BuscarPorIdAsync(int id, bool incluirInativos = false)
     {
         var jogo = await _repositorio.Jogo.BuscarPorIdAsync(id);
-        if (jogo is null)
+        if (jogo is null || (!incluirInativos && !jogo.Ativo))
             throw new BusinessRuleException(BusinessErrors.JOGO_NAO_ENCONTRADO);
 
         var detalhes = await MontarDetalhesAsync(new List<Jogo> { jogo });
@@ -59,14 +59,20 @@ public class JogoService : IJogoService
 
         await ValidarReferenciasAsync(jogo, idsGeneros);
 
-        using (var transacao = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+        var opcoes = new TransactionOptions
+        {
+            IsolationLevel = IsolationLevel.ReadCommitted,
+            Timeout = TransactionManager.DefaultTimeout
+        };
+        using (var transacao = new TransactionScope(TransactionScopeOption.Required, opcoes,
+                   TransactionScopeAsyncFlowOption.Enabled))
         {
             jogo.Id = await _repositorio.Jogo.InserirAsync(jogo);
             await _repositorio.JogoGenero.InserirAsync(jogo.Id, idsGeneros);
             transacao.Complete();
         }
 
-        return await BuscarPorIdAsync(jogo.Id);
+        return await BuscarPorIdAsync(jogo.Id, incluirInativos: true);
     }
 
     public async Task<JogoDetalheServiceModel> AlterarAsync(Jogo jogo, List<int> idsGeneros)
@@ -82,7 +88,13 @@ public class JogoService : IJogoService
 
         await ValidarReferenciasAsync(jogo, idsGeneros);
 
-        using (var transacao = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+        var opcoes = new TransactionOptions
+        {
+            IsolationLevel = IsolationLevel.ReadCommitted,
+            Timeout = TransactionManager.DefaultTimeout
+        };
+        using (var transacao = new TransactionScope(TransactionScopeOption.Required, opcoes,
+                   TransactionScopeAsyncFlowOption.Enabled))
         {
             await _repositorio.Jogo.AlterarAsync(jogo);
             await _repositorio.JogoGenero.RemoverPorJogoAsync(jogo.Id);
@@ -90,7 +102,7 @@ public class JogoService : IJogoService
             transacao.Complete();
         }
 
-        return await BuscarPorIdAsync(jogo.Id);
+        return await BuscarPorIdAsync(jogo.Id, incluirInativos: true);
     }
 
     public async Task DesativarAsync(int id)

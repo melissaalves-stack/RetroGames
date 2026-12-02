@@ -25,6 +25,7 @@ public static class JogoMapper
         {
             Id = detalhe.Jogo.Id,
             Nome = detalhe.Jogo.Nome,
+            AnoLancamento = detalhe.Jogo.AnoLancamento,
             Preco = detalhe.Jogo.Preco,
             Estoque = detalhe.Jogo.Estoque,
             Ativo = detalhe.Jogo.Ativo,

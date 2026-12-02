@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Mvc;
+using RetroGames.Services;
+using RetroGames.WebApi.Validators;
 using DotNetEnv;
 using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Middlewares;
@@ -17,17 +20,13 @@ if (string.IsNullOrWhiteSpace(connectionString))
 builder.Services.AddRepositorios(connectionString);
 builder.Services.AddServicosDeNegocio();
 
-builder.Services.AddCors(options =>
+builder.Services.AddSessao();
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(opcoes =>
 {
-    options.AddDefaultPolicy(policy =>
-    {
-        policy.WithOrigins("http://localhost:5173")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
+    opcoes.InvalidModelStateResponseFactory = contexto => new BadRequestObjectResult(
+        RespostasValidacao.Criar(contexto.ModelState.SelectMany(campo =>
+            campo.Value!.Errors.Select(erro => (campo.Key, erro.ErrorMessage)))));
 });
-
-builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -40,7 +39,7 @@ app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();
     app.UseSwaggerUI(opcoes =>
     {
         opcoes.SwaggerEndpoint("/openapi/v1.json", "RetroGames API v1");
@@ -48,8 +47,18 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+var emailAdministrador = app.Configuration["AdminInicial:Email"];
+var senhaAdministrador = app.Configuration["AdminInicial:Senha"];
+if (!string.IsNullOrWhiteSpace(emailAdministrador) && !string.IsNullOrWhiteSpace(senhaAdministrador))
+{
+    await using var escopo = app.Services.CreateAsyncScope();
+    await escopo.ServiceProvider.GetRequiredService<IAutenticacaoService>()
+        .PrepararAdministradorAsync(emailAdministrador, senhaAdministrador);
+}
+
+await app.RunAsync();

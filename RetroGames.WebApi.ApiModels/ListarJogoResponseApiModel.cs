@@ -11,4 +11,5 @@ public class ListarJogoResponseApiModel
     public string NomePlataforma { get; set; } = string.Empty;
     public string DescricaoCondicao { get; set; } = string.Empty;
     public List<string> NomesGeneros { get; set; } = new();
+    public int AnoLancamento { get; set; }
 }

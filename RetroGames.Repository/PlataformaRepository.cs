@@ -1,4 +1,5 @@
-﻿using RetroGames.Model.Model;
+using MySqlConnector;
+using RetroGames.Model.Model;
 
 namespace RetroGames.Repository;
 
@@ -110,6 +111,13 @@ public class PlataformaRepository(RepositoryConfig config) : RepositoryBase(conf
         const string sql = "DELETE FROM tb_plataforma WHERE co_seq_plataforma = @id";
         await using var comando = CriarComando(conexao, sql);
         AdicionarParametro(comando, "@id", id);
-        await comando.ExecuteNonQueryAsync();
+        try
+        {
+            await comando.ExecuteNonQueryAsync();
+        }
+        catch (MySqlException erro) when (erro.Number == 1451)
+        {
+            throw new RegistroComDependentesException(erro);
+        }
     }
 }

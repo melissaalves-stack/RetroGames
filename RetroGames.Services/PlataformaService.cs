@@ -73,6 +73,13 @@ public class PlataformaService : IPlataformaService
         if (await _repositorio.Plataforma.PossuiJogosAsync(id))
             throw new BusinessRuleException(BusinessErrors.PLATAFORMA_POSSUI_JOGOS);
 
-        await _repositorio.Plataforma.ExcluirAsync(id);
+        try
+        {
+            await _repositorio.Plataforma.ExcluirAsync(id);
+        }
+        catch (RegistroComDependentesException)
+        {
+            throw new BusinessRuleException(BusinessErrors.PLATAFORMA_POSSUI_JOGOS);
+        }
     }
 }
