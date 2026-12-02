@@ -690,7 +690,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .estante-catalogo .cenario-com-capa .inspecao-objeto .midia-aberta { scale: 1.05; }
 }
 
-/* No detalhe, a arte ocupa a página e a peça compartilha o mesmo cenário. */
+/* O detalhe distribui a composição em camadas ao redor da mídia. */
 .jogo-pagina {
   --tema-luz: #245267;
   --tema-acento: #ffcd70;
@@ -707,18 +707,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .jogo-pagina.tema-corrida { --tema-luz: #672e25; --tema-acento: #ffbe6d; }
 .jogo-pagina.tema-espaco { --tema-luz: #2b395f; --tema-acento: #bbcfff; }
 .jogo-pagina.tema-puzzle { --tema-luz: #47345d; --tema-acento: #e8beff; }
-.jogo-arte-panoramica {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 35%;
-  opacity: .7;
-  user-select: none;
-  pointer-events: none;
-}
 .jogo-pagina::before {
   position: absolute;
   content: '';
@@ -771,6 +759,170 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .jogo-pagina .detalhe-dados a:not(.btn) { color: var(--tema-acento); }
 .jogo-pagina .detalhe-dados .btn-contorno { --bs-btn-color: #fff3d9; --bs-btn-border-color: var(--tema-acento); }
 @media (max-width: 680px) {
-  .jogo-arte-panoramica { object-position: 46% top; }
   .jogo-pagina::before { background: linear-gradient(0deg, #061722 18%, #06172245 61%, #061722c9); }
+}
+
+/* Ficha da abertura: a imagem é a vitrine e o formulário continua editável. */
+@media (min-width: 1000px) {
+  #root:has(.abertura) .barra-navegacao .container { width: 94%; max-width: none; }
+  #root:has(.abertura) .barra-navegacao .logo { font-size: clamp(2.1rem, 4.1vw, 4.6rem); }
+}
+.abertura { grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); }
+.ficha-login {
+  --papel-ficha: #ffebbf;
+  width: min(94%, 720px);
+  max-width: none;
+  padding: clamp(1.25rem, 3.1vw, 3.5rem);
+  margin: clamp(1rem, 2.5vw, 2.5rem) auto;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 22% 18%, #fff5da, transparent 72%), var(--papel-ficha);
+  box-shadow: 0 12px 30px #061019a0, inset 0 0 0 10px var(--papel-ficha), inset 0 0 0 11px #c74528;
+}
+.ficha-login h1 { font-size: clamp(2rem, 3.3vw, 3.7rem); padding-bottom: .7em; border-bottom: 1px solid #78909b; }
+.ficha-login h1 strong { font-size: clamp(1.75rem, 14cqi, 4.7rem); }
+.ficha-login .form-label { margin: .1rem 0 .3rem; font-size: clamp(1.05rem, 1.65vw, 1.55rem); font-weight: 800; }
+.ficha-campo { position: relative; margin-bottom: .85rem; }
+.ficha-campo .form-control { min-height: clamp(42px, 4.15vw, 62px); padding-left: 2.9rem; border-color: #142638; border-width: 2px; background: #fff3d68c; }
+.ficha-campo-senha .form-control { padding-right: 3rem; }
+.ficha-icone { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; width: 1.15rem; height: .85rem; border: 2px solid #142638; border-radius: .15rem; pointer-events: none; }
+.ficha-icone-email::after { content: ''; position: absolute; left: 15%; top: -33%; width: 68%; aspect-ratio: 1; border-right: 2px solid #142638; border-bottom: 2px solid #142638; rotate: 45deg; }
+.ficha-icone-cadeado::after { content: ''; position: absolute; left: 14%; bottom: 100%; width: 72%; height: .56rem; border: 2px solid #142638; border-bottom: 0; border-radius: .45rem .45rem 0 0; }
+.ficha-ver-senha { position: absolute; right: .35rem; top: 0; height: 100%; padding: 0 .55rem; }
+.ficha-ver-senha span { display: block; width: 1.12rem; aspect-ratio: 1; border: 2px solid #142638; rotate: 45deg; border-radius: 75% 15%; background: radial-gradient(circle, #142638 0 26%, transparent 29%); }
+.ficha-login .btn-primario {
+  min-height: clamp(52px, 6vw, 92px);
+  position: relative;
+  font-size: clamp(1.9rem, 4vw, 4rem);
+  margin-block: .9rem 1.4rem;
+  background: linear-gradient(170deg, #d12a18, #a91c12);
+  box-shadow: inset 0 0 0 2px #fff3cf7a, 0 4px 0 #671a12;
+  border-radius: .75rem;
+}
+.ficha-login .btn-primario::before {
+  position: absolute;
+  content: '';
+  width: 13%;
+  height: 45%;
+  left: 4%;
+  top: 27%;
+  transform: skewX(-24deg);
+  background: repeating-linear-gradient(0deg, #fff0c7 0 18%, transparent 18% 39%);
+}
+.ficha-links { justify-content: center; gap: .5rem 1.25rem; font-size: clamp(.9rem, 1.4vw, 1.25rem); }
+.ficha-links a + a { border-left: 1px solid #496071; padding-left: 1.25rem; }
+
+/* Os recortes são elementos independentes da mídia e da ficha. */
+.jogo-cenario-global { position: absolute; z-index: -2; inset: 0; overflow: hidden; pointer-events: none; }
+.jogo-cenario-global span { position: absolute; display: block; }
+.jogo-cenario-global span:first-child {
+  top: 20%; left: -9%; width: 120%; height: 21%;
+  transform: rotate(-18deg);
+  background: linear-gradient(0deg, #c4422c 0 28%, var(--tema-acento) 29% 52%, transparent 53%);
+  opacity: .56;
+}
+.jogo-cenario-global span:nth-child(2) {
+  bottom: -20%; left: -14%; width: 83%; height: 58%; border-radius: 50%;
+  border: clamp(15px, 4vw, 50px) solid color-mix(in srgb, var(--tema-acento) 48%, transparent);
+  transform: rotate(-17deg);
+}
+.jogo-cenario-global span:last-child { top: 6%; right: 1%; width: 42%; height: 56%; background: radial-gradient(circle, var(--tema-acento) 1px, transparent 2px) 0 0 / 15px 15px; mask-image: radial-gradient(ellipse, #000, transparent 72%); opacity: .25; }
+.arte-mario { --tema-luz: #23534d; --tema-acento: #fee28e; }
+.arte-mario .jogo-cenario-global span:nth-child(2) { border: 0; background: #527e4c; bottom: -13%; width: 69%; clip-path: polygon(0 76%, 22% 35%, 38% 65%, 72% 14%, 100% 75%, 100% 100%, 0 100%); }
+.arte-sonic { --tema-luz: #174c70; --tema-acento: #ffd565; }
+.arte-sonic .jogo-cenario-global span:nth-child(2) { transform: rotate(-25deg) skew(-12deg); border-color: #d49e4b; }
+.arte-banjo { --tema-luz: #394a34; --tema-acento: #fbd783; }
+.arte-banjo .jogo-cenario-global span:last-child { background: radial-gradient(ellipse at 34% 48%, #789958 0 26%, transparent 27%) 0 0 / 60px 54px; }
+.jogo-vitrine { position: relative; }
+.jogo-personagem {
+  position: absolute;
+  width: clamp(115px, 28%, 300px);
+  max-height: 62%;
+  object-fit: contain;
+  bottom: 10%;
+  left: 2%;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 .6rem .85rem #061722a8);
+}
+.arte-mario .jogo-personagem { left: 3%; transform: rotate(-4deg); }
+.arte-sonic .jogo-personagem { left: auto; right: 0; bottom: 7%; }
+.arte-banjo .jogo-personagem { width: clamp(115px, 27%, 272px); bottom: 8%; }
+.jogo-creditos { display: flex; flex-wrap: wrap; gap: .35rem .55rem; }
+@media (max-width: 680px) {
+  .abertura { grid-template-columns: minmax(0, 1fr); }
+  .ficha-login { width: min(92%, 530px); }
+  .ficha-links a + a { padding-left: 0; border-left: 0; }
+  .jogo-personagem { bottom: 14%; width: 32%; }
+}
+
+/* Estante aprovada: filtros na faixa superior e três pedestais por fileira. */
+.estante-catalogo .catalogo-grade { display: block; }
+.estante-catalogo .filtros-catalogo {
+  position: static;
+  grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(105px, 1fr)) auto;
+  margin-bottom: 1.15rem;
+}
+.estante-catalogo .filtros-catalogo .input-group { display: flex; gap: 0; }
+.estante-catalogo .filtros-catalogo .input-group > input { width: 1%; border-radius: .35rem 0 0 .35rem; }
+.estante-catalogo .filtros-catalogo .input-group > button { width: auto; border-radius: 0 .35rem .35rem 0; }
+.estante-catalogo .cartao-jogo .midia-palco { min-height: clamp(205px, 21vw, 310px); }
+.estante-catalogo .cartao-jogo .midia { scale: 1.45; }
+.estante-catalogo .cartao-jogo-corpo { box-shadow: inset 0 5px 0 #1a20213e; }
+.estante-catalogo .cartao-jogo-nome { font-style: italic; }
+.estante-catalogo .catalogo-vitrine { margin-top: .6rem; }
+
+.jogo-pagina .detalhe-dados {
+  color: #132735;
+  border: 0;
+  border-radius: .45rem 1.45rem .45rem;
+  background: linear-gradient(145deg, #fff3ce, #f9dfa0);
+  box-shadow: .6rem .7rem 0 #091622b0;
+}
+.jogo-pagina .detalhe-dados .preco { color: #a92c1d; }
+.jogo-pagina .detalhe-dados .preco-demonstracao,
+.jogo-pagina .detalhe-dados a:not(.btn) { color: #563620; }
+.jogo-pagina .detalhe-dados .btn-contorno { --bs-btn-color: #132735; --bs-btn-border-color: #132735; }
+.arte-altered-beast { --tema-luz: #51314f; --tema-acento: #ffd4a0; }
+.arte-altered-beast .jogo-cenario-global span:nth-child(2) {
+  left: -6%; bottom: -13%; width: 72%;
+  border: 0; border-radius: 0; background: #58406c;
+  clip-path: polygon(0 70%, 13% 51%, 23% 63%, 35% 37%, 45% 57%, 70% 14%, 100% 70%, 100% 100%, 0 100%);
+}
+@media (max-width: 1100px) {
+  .estante-catalogo .filtros-catalogo { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+}
+@media (max-width: 680px) {
+  .estante-catalogo .filtros-catalogo > :first-child { grid-column: 1 / -1; }
+  .estante-catalogo .cartao-jogo .midia { scale: 1.12; }
+}
+
+.arte-altered-beast .jogo-cenario-global span:first-child {
+  top: 12%;
+  left: 17%;
+  width: 22%;
+  height: 63%;
+  background: linear-gradient(155deg, #faf0da, #d39ee2);
+  clip-path: polygon(64% 0, 44% 31%, 62% 30%, 26% 70%, 43% 67%, 0 100%, 22% 63%, 8% 65%, 38% 31%, 25% 33%);
+  opacity: .25;
+}
+.arte-altered-beast .jogo-cenario-global span:last-child {
+  top: 14%;
+  right: 11%;
+  width: clamp(120px, 27vw, 350px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #ffedba, #bd7e8c);
+  mask-image: none;
+  opacity: .42;
+}
+
+@media (min-width: 681px) {
+  #root:has(.abertura) .modo-dev { inset-inline: 1rem auto; }
+}
+
+@media (min-width: 1000px) {
+  .abertura { min-height: max(690px, calc(100svh - 120px)); }
+  .abertura-vitrine { height: 0; min-height: 100%; }
 }

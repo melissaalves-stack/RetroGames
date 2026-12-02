@@ -117,7 +117,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
         {!pagina && carregando && (
           <div className="row g-4 mt-1">
             {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="col-12 col-sm-6 col-lg-4 col-xl-3">
+              <div key={i} className="col-12 col-sm-6 col-lg-4">
                 <div className="cartao-esqueleto" />
               </div>
             ))}
@@ -134,7 +134,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
             ) : (
               <div className={`row g-4 mt-1 ${carregando ? 'carregando' : ''}`} aria-busy={carregando}>
                 {pagina.itens.map((jogo) => (
-                  <div key={jogo.id} className="col-12 col-sm-6 col-lg-4 col-xl-3">
+                  <div key={jogo.id} className="col-12 col-sm-6 col-lg-4">
                     <CartaoJogo jogo={jogo} selecionado={comparacao.includes(jogo.id)} alternarComparacao={alternarComparacao} />
                   </div>
                 ))}

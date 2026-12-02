@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import capas from '../utils/capas.json'
 import InspecaoMidia from '../components/InspecaoMidia'
+import { arteJogo } from '../utils/arteJogo'
 import { cenarioJogo } from '../utils/cenarioJogo'
 import { tipoMidia } from '../utils/tipoMidia'
 import { buscarJogo } from '../services/catalogoService'
@@ -23,9 +24,12 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
 
   const jogo = resultado?.id === id ? resultado.jogo : null
   const capa = jogo && capas[`${jogo.nomePlataforma}|${jogo.nome}`]
+  const arte = jogo && arteJogo(jogo)
   return (
-    <main className={`pagina-detalhe estante-detalhe jogo-pagina ${jogo ? `tema-${cenarioJogo(jogo)}` : ''} ${capa ? 'jogo-com-arte' : ''}`}>
-      {capa && <img className="jogo-arte-panoramica" src={capa.arquivo} alt="" />}
+    <main className={`pagina-detalhe estante-detalhe jogo-pagina ${jogo ? `tema-${cenarioJogo(jogo)}` : ''} ${arte ? `arte-${arte.tema}` : ''}`}>
+      <div className="jogo-cenario-global" aria-hidden="true">
+        <span /><span /><span />
+      </div>
       <div className="container jogo-conteudo">
         <Link to={local.state?.origem ?? '/catalogo'}>← Voltar ao catálogo</Link>
         {resultado?.id !== id && <p role="status">Carregando jogo…</p>}
@@ -39,7 +43,11 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
             <div className="detalhe-grade">
               <div className="jogo-vitrine">
                 <InspecaoMidia key={id} jogo={jogo} />
-                {capa && <a className="jogo-fonte-arte" href={capa.fonte} target="_blank" rel="noreferrer">Fonte da arte de capa ↗</a>}
+                {arte?.personagem && <img className="jogo-personagem" src={`/imagens/personagens/${arte.personagem}`} alt={arte.descricao} draggable="false" />}
+                <div className="jogo-creditos">
+                  {capa && <a className="jogo-fonte-arte" href={capa.fonte} target="_blank" rel="noreferrer">Fonte da capa ↗</a>}
+                  {arte?.fonte && <a className="jogo-fonte-arte" href={arte.fonte} target="_blank" rel="noreferrer">Fonte do personagem ↗</a>}
+                </div>
               </div>
               <div className="detalhe-dados" data-dev="compra">
                 <h2>Sobre esta edição</h2>

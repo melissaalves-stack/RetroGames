@@ -36,14 +36,18 @@ export default function Login({ definirUsuario, usuario }) {
       <form className="painel-formulario ficha-login" data-dev="sessao" onSubmit={entrar}>
         <h1>Bem-vindo ao <strong>RetroGames</strong></h1>
         {erro && <div role="alert" className="alert alert-danger">{erro}</div>}
-        <label className="form-label">E-mail
-          <input className="form-control" type="email" name="email" autoComplete="username" required />
-        </label>
+        <label className="form-label" htmlFor="email-login">E-mail</label>
+        <div className="ficha-campo">
+          <span className="ficha-icone ficha-icone-email" aria-hidden="true" />
+          <input id="email-login" className="form-control" type="email" name="email" autoComplete="username" required />
+        </div>
         <label className="form-label" htmlFor="senha-login">Senha</label>
-        <div className="input-group">
+        <div className="ficha-campo ficha-campo-senha">
+          <span className="ficha-icone ficha-icone-cadeado" aria-hidden="true" />
           <input id="senha-login" className="form-control" type={senhaVisivel ? 'text' : 'password'} name="senha" autoComplete="current-password" required />
-          <button className="btn btn-contorno" type="button" onClick={() => definirSenhaVisivel(!senhaVisivel)}>
-            {senhaVisivel ? 'Ocultar' : 'Mostrar'}
+          <button className="btn ficha-ver-senha" type="button" aria-pressed={senhaVisivel}
+            aria-label={senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'} onClick={() => definirSenhaVisivel(!senhaVisivel)}>
+            <span aria-hidden="true" />
           </button>
         </div>
         <button className="btn btn-primario" disabled={enviando}>{enviando ? 'Entrando…' : 'Entrar'}</button>
