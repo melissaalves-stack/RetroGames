@@ -459,3 +459,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .colecao-romario .inspecao-compacta .inspecao-objeto .midia { scale: 1.45; }
   .colecao-romario .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.15; }
 }
+@media (min-width: 681px) and (max-width: 900px) {
+  .comparar-peca .midia-aberta { scale: 1.02; }
+}
