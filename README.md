@@ -35,23 +35,23 @@ Get-Service -Name '*mysql*'
 Se o serviço `MySQL80` estiver parado, rode `Start-Service -Name MySQL80` em um PowerShell aberto como administrador. Use o nome exibido pelo comando acima se ele for diferente. Para entrar no cliente:
 
 ```powershell
-mysql.exe -u root -p
+mysql.exe --default-character-set=utf8mb4 -u root -p
 ```
 
 Se o PowerShell não reconhecer `mysql.exe`, use o caminho do executável instalado. Exemplo para MySQL Server 8.0:
 
 ```powershell
-& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -u root -p
+& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' --default-character-set=utf8mb4 -u root -p
 ```
 
 **Linux**
 
 ```sh
 sudo systemctl start mysql
-mysql -u root -p
+mysql --default-character-set=utf8mb4 -u root -p
 ```
 
-Se sua distribuição usa o serviço `mysqld`, rode `sudo systemctl start mysqld`. Se o usuário `root` foi configurado para autenticação pelo socket do sistema, entre com `sudo mysql`.
+Se sua distribuição usa o serviço `mysqld`, rode `sudo systemctl start mysqld`. Se o usuário `root` foi configurado para autenticação pelo socket do sistema, entre com `sudo mysql --default-character-set=utf8mb4`.
 
 **No prompt `mysql>` (Windows ou Linux)**
 

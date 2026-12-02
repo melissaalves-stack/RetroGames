@@ -36,7 +36,7 @@ export default function InspecaoMidia({ jogo, compacto = false }) {
             if (arraste.current?.id === evento.pointerId) arraste.current = null
           }}>
           <div className="inspecao-objeto" style={{ transform: `rotateX(8deg) rotateY(${angulo}deg) rotateZ(-4deg)` }}>
-            <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} aberto={aberto} />
+            <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} aberto={aberto} interativa />
           </div>
         </div>
       </div>

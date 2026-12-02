@@ -53,21 +53,34 @@ export default function Quiz() {
     .slice(0, 3)
 
   return (
-    <main className="container experiencia-pagina">
-      <h1 className="titulo-secao">Qual é o seu jogo perfeito?</h1>
+    <main className="experiencia-pagina quiz-pagina">
+      <header className="quiz-cabecalho">
+        <h1 className="titulo-secao">Qual é o seu jogo perfeito?</h1>
+        <p>Quatro escolhas para descobrir o que jogar.</p>
+      </header>
       {pergunta ? (
         <section className="fliperama-quiz" aria-labelledby="pergunta-quiz">
+          <img className="quiz-gabinete" src="/imagens/gabinete-quiz.webp" alt="" />
           <div className="tela-quiz">
-            <p>{etapa + 1} de {perguntas.length}</p>
+            <div className="quiz-progresso">
+              <span aria-hidden="true">{perguntas.map(({ titulo }, indice) => <i key={titulo} className={indice <= etapa ? 'aceso' : ''} />)}</span>
+              <p aria-live="polite">{etapa + 1} de {perguntas.length}</p>
+            </div>
             <h2 id="pergunta-quiz">{pergunta.titulo}</h2>
             {pergunta.opcoes.map(([rotulo, criterio]) => (
               <button key={rotulo} type="button" onClick={() => definirRespostas([...respostas, criterio])}>{rotulo}</button>
             ))}
           </div>
-          {etapa > 0 && <button className="btn btn-outline-light botao-voltar-quiz" onClick={() => definirRespostas(respostas.slice(0, -1))}>Voltar uma pergunta</button>}
+          <div className="quiz-controles-fisicos">
+            {pergunta.opcoes.map(([rotulo, criterio]) => (
+              <button key={rotulo} type="button" aria-label={`Selecionar pelo botão do fliperama: ${rotulo}`}
+                title={rotulo} onClick={() => definirRespostas([...respostas, criterio])} />
+            ))}
+          </div>
+          {etapa > 0 && <button className="btn btn-contorno botao-voltar-quiz" onClick={() => definirRespostas(respostas.slice(0, -1))}>Voltar uma pergunta</button>}
         </section>
       ) : (
-        <section className="mt-4">
+        <section className="container quiz-resultado mt-4">
           <h2>Jogos que combinam com você</h2>
           {!dados && <p role="status">Buscando no catálogo…</p>}
           {dados?.erro && <><p role="alert">{dados.erro}</p><button className="btn btn-contorno" onClick={() => definirTentativa(tentativa + 1)}>Tentar novamente</button></>}

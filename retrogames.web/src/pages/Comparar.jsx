@@ -42,28 +42,36 @@ export default function Comparar({ ids, definirIds, adicionar }) {
   }
 
   return (
-    <main className="container experiencia-pagina">
-      <h1 className="titulo-secao">Comparar jogos</h1>
-      <p>Compare a mídia, a plataforma e o preço antes de comprar.</p>
+    <main className="container experiencia-pagina comparar-pagina">
+      <header className="comparar-cabecalho">
+        <h1 className="titulo-secao">Comparar jogos</h1>
+        <p>Compare a mídia, a plataforma e o preço antes de comprar.</p>
+      </header>
       {!resultado && <p role="status">Carregando catálogo…</p>}
       {resultado?.erro && <p role="alert">{resultado.erro}</p>}
       {resultado?.jogos && (
-        <div className="table-responsive">
-          <table className="table tabela-comparacao">
-            <thead>
-              <tr><th scope="col">Jogo</th>{selecionados.map((jogo, indice) => (
-                <th scope="col" key={indice}>
-                  <label className="form-label w-100">Jogo {indice + 1}
-                    <select className="form-select" value={jogo?.id ?? ''} onChange={(evento) => selecionar(indice, evento.target.value)}>
-                      <option value="">Selecione</option>
-                      {jogos.filter((item) => item.id !== selecionados[1 - indice]?.id)
-                        .map((item) => <option key={item.id} value={item.id}>{item.nome} · {item.nomePlataforma}</option>)}
-                    </select>
-                  </label>
-                  {jogo && <Link to={`/jogos/${jogo.id}`}><CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} aberto />{jogo.nome}</Link>}
-                </th>
-              ))}</tr>
-            </thead>
+        <>
+          <div className="comparar-vitrine">
+            {selecionados.map((jogo, indice) => (
+              <section key={indice} className="comparar-peca" aria-label={`Jogo ${indice + 1}`}>
+                <label className="form-label" htmlFor={`comparar-jogo-${indice}`}>Jogo {indice + 1}</label>
+                <select id={`comparar-jogo-${indice}`} className="form-select mb-2" value={jogo?.id ?? ''} onChange={(evento) => selecionar(indice, evento.target.value)}>
+                    <option value="">Selecione um jogo</option>
+                    {jogos.filter((item) => item.id !== selecionados[1 - indice]?.id)
+                      .map((item) => <option key={item.id} value={item.id}>{item.nome} · {item.nomePlataforma}</option>)}
+                </select>
+                {jogo && <Link className="comparar-jogo" to={`/jogos/${jogo.id}`}>
+                  <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} aberto />
+                  <h2>{jogo.nome}</h2>
+                </Link>}
+              </section>
+            ))}
+          </div>
+          <div className="table-responsive">
+            <table className="table tabela-comparacao">
+              <thead><tr><th scope="col">Ficha</th>{selecionados.map((jogo, indice) =>
+                <th scope="col" key={indice}>{jogo?.nome ?? `Jogo ${indice + 1}`}</th>
+              )}</tr></thead>
             <tbody>
               {linhas.map(([rotulo, renderizar]) => (
                 <tr key={rotulo}><th scope="row">{rotulo}</th>{selecionados.map((jogo, indice) => <td key={indice}>{jogo ? renderizar(jogo) : '—'}</td>)}</tr>
@@ -72,8 +80,9 @@ export default function Comparar({ ids, definirIds, adicionar }) {
                 <td key={indice}>{jogo?.estoque > 0 && <Link to="/carrinho" className="btn btn-primario" onClick={() => adicionar(jogo)}>Adicionar {jogo.nome}</Link>}</td>
               ))}</tr>
             </tbody>
-          </table>
-        </div>
+            </table>
+          </div>
+        </>
       )}
       {menorPreco && <p>{menorPreco.nome} custa {formatarPreco(Math.abs(selecionados[0].preco - selecionados[1].preco))} a menos. Confira se a plataforma é compatível com seu console.</p>}
     </main>

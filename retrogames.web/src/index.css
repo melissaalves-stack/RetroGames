@@ -173,7 +173,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tela-quiz button:hover, .tela-quiz button:focus-visible { color: #ffdc6c; border-color: #ffdc6c; outline-offset: 2px; }
 .botao-voltar-quiz { margin-top: .8rem; }
 .tabela-comparacao { border: 1px solid var(--linha); table-layout: fixed; }
-.tabela-comparacao thead th:first-child { width: clamp(5.5rem, 17%, 12rem); }
+.tabela-comparacao thead th:first-child { width: 19%; }
 .tabela-comparacao th, .tabela-comparacao td { overflow-wrap: anywhere; }
 .tabela-comparacao .midia-palco { min-height: 210px; }
 .tabela-comparacao thead a { display: block; padding-bottom: .3rem; }
@@ -299,4 +299,163 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 680px) {
   .inspecao-objeto .midia-aberta { scale: 1.27; }
   .tabela-comparacao .midia-aberta { scale: .65; }
+}
+
+/* Abertura panorâmica e ficha contínua com a vitrine. */
+.abertura {
+  max-width: none;
+  grid-template-columns: minmax(0, 1.62fr) minmax(340px, 1fr);
+  background: radial-gradient(ellipse at 66% 78%, #25445a, transparent 45%), #062238;
+}
+.abertura-vitrine { object-position: 57% center; aspect-ratio: auto; }
+.ficha-login { width: min(85%, 590px); justify-self: center; }
+.ficha-login::after { background-image: radial-gradient(circle at 50% 100%, #102d42 0 .29rem, transparent .32rem); }
+
+/* A face em repouso só usa transformações 2D para evitar cruzar o plano do palco. */
+.midia-palco-estatico { perspective: none; transform-style: flat; overflow: hidden; }
+.midia-palco-estatico .midia {
+  transform-style: flat;
+  transform: rotate(-7deg) skewY(2deg);
+  filter: drop-shadow(7px 10px 8px #3c281d5e);
+}
+.midia-palco-estatico .midia-frente, .midia-palco-estatico .midia-bandeja {
+  transform: none;
+  backface-visibility: visible;
+}
+.midia-palco-estatico .midia-frente {
+  box-shadow: 4px 6px 0 #3e3b43, inset 0 2px 0 #fff5;
+  background-color: #77747d;
+}
+.midia-palco-estatico .midia-cartucho .midia-frente::after,
+.midia-palco-estatico .midia-n64 .midia-frente::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #b78745 0 2px, #493423 2px 4px);
+}
+.midia-palco-estatico .midia-aberta {
+  width: 228px;
+  margin-inline: 0;
+  scale: 1;
+}
+.midia-palco-estatico .midia-aberta .midia-frente { right: 50%; border-radius: .35rem .15rem .15rem .35rem; }
+.midia-palco-estatico .midia-aberta .midia-bandeja { left: 50%; border-radius: .15rem .35rem .35rem .15rem; }
+.midia-palco-estatico .midia-aberta .midia-rotulo-interno { display: none; }
+.midia-palco-estatico .midia-rotulo strong { font-size: clamp(.65rem, 2vw, .95rem); }
+.midia-palco-estatico .midia-cd:not(.midia-aberta) .midia-frente,
+.midia-palco-estatico .midia-dvd:not(.midia-aberta) .midia-frente { background-color: #333c45; }
+
+.colecao-romario { width: min(95%, 1550px); max-width: none; }
+.colecao-romario .catalogo-titulo { background: var(--marinho); color: var(--creme); padding: clamp(1rem, 3vw, 2rem); border-bottom: 5px solid var(--vermelho); border-radius: .4rem .4rem 0 0; }
+.colecao-romario .contador { color: #f3dfa8; }
+.colecao-romario .filtros-colecao .input-group { display: grid; gap: .35rem; }
+.colecao-romario .filtros-colecao .input-group > * { width: 100%; border-radius: .3rem; margin: 0; }
+.colecao-romario .colecao-vitrine { border-block: 2px solid var(--linha); padding-block: 1rem; }
+.colecao-seletores button .midia-palco-estatico { overflow: visible; }
+
+.comparar-pagina { max-width: min(95%, 1320px); }
+.comparar-cabecalho { margin-bottom: 1.5rem; }
+.comparar-cabecalho p { margin: .7rem 0 0; }
+.comparar-vitrine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+.comparar-peca { min-width: 0; padding: .85rem; border: 1px solid var(--linha); border-radius: .45rem; background: var(--papel); }
+.comparar-jogo { display: block; color: var(--marinho); text-align: center; text-decoration: none; }
+.comparar-jogo h2 { font-style: italic; margin: .65rem 0 0; }
+.comparar-peca .midia-palco { min-height: clamp(155px, 25vw, 310px); border: 1px solid #a77f3c; border-radius: .3rem; background: radial-gradient(ellipse at 55% 45%, #ffedaa, #e8a83e); }
+.comparar-peca:nth-child(2) .midia-palco { background: radial-gradient(ellipse at 55% 45%, #f6e5c8, #d9ab8d); border-color: #a67860; }
+.comparar-peca .midia { scale: 1.65; }
+.comparar-peca .midia-aberta { scale: 1.4; }
+.tabela-comparacao thead th { background: var(--marinho); color: var(--creme); }
+.tabela-comparacao thead th:first-child { width: 19%; }
+.tabela-comparacao tbody th { background: #ead9b7; }
+
+.quiz-pagina {
+  width: 100%;
+  background: radial-gradient(ellipse at 48% 42%, #fff2d0, #eee0bf 75%);
+  padding: clamp(1.3rem, 3vw, 2.5rem) 1rem 2rem;
+}
+.quiz-cabecalho { text-align: center; margin-inline: auto; }
+.quiz-cabecalho .titulo-secao::after { margin-inline: auto; }
+.quiz-cabecalho p { margin: .5rem 0 0; }
+.fliperama-quiz {
+  position: relative;
+  width: min(100%, 805px);
+  max-width: none;
+  margin: .65rem auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+.fliperama-quiz::after { display: none; }
+.quiz-gabinete { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 13px #57321f52); }
+.fliperama-quiz .tela-quiz {
+  position: absolute;
+  inset: var(--crt-top, 13%) var(--crt-side, 17%) var(--crt-bottom, 31%);
+  border: 0;
+  background: radial-gradient(ellipse at 48% 36%, #244c3e70, #071d20ad);
+  border-radius: 9%;
+  padding: 4% 4.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  container-type: inline-size;
+}
+.quiz-progresso { display: flex; justify-content: space-between; gap: .5rem; align-items: center; }
+.quiz-progresso p { margin: 0; font-size: clamp(.55rem, 3.4cqi, 1rem); }
+.quiz-progresso span { display: flex; gap: .35em; }
+.quiz-progresso i { border: 1px solid #d7e5b7; width: clamp(.3rem, 1.8cqi, .65rem); aspect-ratio: 1; border-radius: 50%; }
+.quiz-progresso i.aceso { background: #ffd94e; border-color: #ffd94e; }
+.tela-quiz h2 { margin: .55em 0 .25em; font-size: clamp(.65rem, 5cqi, 1.35rem); }
+.tela-quiz button { margin-top: .35em; padding: .24em .5em; font-size: clamp(.61rem, 4.7cqi, 1.22rem); font-weight: 700; border-width: 1px; }
+.tela-quiz button:hover, .tela-quiz button:focus-visible { background: #ffe86512; }
+.botao-voltar-quiz { display: block; margin: .85rem auto 0; }
+
+@media (max-width: 680px) {
+  .abertura { grid-template-columns: minmax(0, 1fr); }
+  .abertura-vitrine { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; max-height: none; }
+  .ficha-login { width: min(92%, 510px); }
+  .comparar-peca { padding: .45rem; }
+  .comparar-peca .midia { scale: .7; }
+  .comparar-peca .midia-aberta { scale: .53; }
+  .quiz-pagina { padding-inline: .45rem; }
+}
+
+.quiz-controles-fisicos {
+  position: absolute;
+  top: 73%;
+  left: 52.5%;
+  width: 30.5%;
+  height: 9%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+}
+.quiz-controles-fisicos button {
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.quiz-controles-fisicos button:hover { background: #fff3; box-shadow: 0 0 16px #ffcd5990; }
+.quiz-controles-fisicos button:focus-visible { outline-color: #fff3a5; }
+.botao-voltar-quiz { position: relative; }
+.fliperama-quiz .tela-quiz { --crt-top: 14%; --crt-side: 20%; --crt-bottom: 38%; }
+.fliperama-quiz .botao-voltar-quiz { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 0; }
+.fliperama-quiz:has(.botao-voltar-quiz) { padding-bottom: 0; margin-bottom: 2.5rem; }
+
+.colecao-romario .catalogo-titulo {
+  background: linear-gradient(122deg, transparent 0 83%, #f6e4bb 83% 84%, #b63224 84% 87%, #e6aa32 87% 89%, transparent 89%), var(--marinho);
+}
+.colecao-romario .inspecao-controles, .pagina-detalhe .inspecao-controles { color: var(--creme); background: var(--marinho); }
+.colecao-romario .inspecao-controles .btn-contorno,
+.pagina-detalhe .inspecao-controles .btn-contorno { --bs-btn-color: var(--creme); --bs-btn-border-color: var(--creme); }
+.colecao-romario .inspecao-compacta .inspecao-objeto .midia { scale: 2.05; }
+.colecao-romario .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.65; }
+@media (max-width: 680px) {
+  .colecao-romario .catalogo-titulo { background: var(--marinho); }
+  .colecao-romario .inspecao-compacta .inspecao-objeto .midia { scale: 1.45; }
+  .colecao-romario .inspecao-compacta .inspecao-objeto .midia-aberta { scale: 1.15; }
 }

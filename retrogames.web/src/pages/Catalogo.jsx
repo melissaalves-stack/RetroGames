@@ -33,6 +33,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
   const [condicoes, definirCondicoes] = useState([])
   const [idDestaque, definirIdDestaque] = useState(null)
   const [carregandoColecoes, definirCarregandoColecoes] = useState(true)
+  const [erroColecao, definirErroColecao] = useState(null)
   const colecao = parametros.get('colecao') === 'romario'
   const generoProfessor = generos.find((g) => g.nome === NOME_GENERO_PROFESSOR)
   const idColecao = colecao ? generoProfessor?.id : undefined
@@ -40,18 +41,15 @@ function Catalogo({ comparacao, alternarComparacao }) {
   // Plataformas e gêneros alimentam os filtros; carregam uma vez só.
   useEffect(() => {
     let ativo = true
-    Promise.all([listarPlataformas(), listarGeneros(), listarCondicoes()])
-      .then(([listaPlataformas, listaGeneros, listaCondicoes]) => {
-        if (!ativo) return
-        setPlataformas(listaPlataformas)
-        setGeneros(listaGeneros)
-        definirCondicoes(listaCondicoes)
-      })
-      .catch(() => {
-        // Sem as listas, os filtros ficam só com "Todas/Todos".
-        // O erro de conexão já aparece na listagem de jogos.
-      })
-      .finally(() => { if (ativo) definirCarregandoColecoes(false) })
+    listarPlataformas().then((lista) => { if (ativo) setPlataformas(lista) }).catch(() => {})
+    listarCondicoes().then((lista) => { if (ativo) definirCondicoes(lista) }).catch(() => {})
+    listarGeneros().then((lista) => {
+      if (ativo) setGeneros(lista)
+    }).catch((erro) => {
+      if (ativo) definirErroColecao(erro.message)
+    }).finally(() => {
+      if (ativo) definirCarregandoColecoes(false)
+    })
     return () => {
       ativo = false
     }
@@ -70,7 +68,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
   }, [filtro, colecao, idColecao])
 
   const carregando = resultado.filtro !== filtro
-  const pagina = resultado.pagina
+  const pagina = carregando ? null : resultado.pagina
   const destaque = pagina?.itens.find((jogo) => jogo.id === idDestaque) ?? pagina?.itens[0]
 
   function salvarFiltro(dados) {
@@ -87,7 +85,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
   }
 
   return (
-    <main className="container catalogo" id="catalogo">
+    <main className={`container catalogo ${colecao ? "colecao-romario" : ""}`} id="catalogo">
       <header className="catalogo-titulo">
         <div>
           <h1 className="titulo-secao">{colecao ? NOME_GENERO_PROFESSOR : 'Catálogo'}</h1>
@@ -100,7 +98,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
           plataformas={plataformas} generos={generos} condicoes={condicoes}
           colecao={colecao} aoFiltrar={aplicarFiltro} />
         <div>
-        {colecao && !carregandoColecoes && !idColecao && <p role="status">Coleção Romário indisponível.</p>}
+        {colecao && !carregandoColecoes && !idColecao && <p role="status">{erroColecao ?? "Coleção Romário indisponível. Confira a carga de dados do catálogo."}</p>}
         {colecao && destaque && !carregando && (
           <div className="colecao-vitrine mb-4">
             <div>

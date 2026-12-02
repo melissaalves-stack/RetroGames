@@ -1,4 +1,5 @@
 import api, { lerDados } from './api'
+import { normalizarAcentosCatalogo } from '../utils/acentosCatalogo'
 
 // GET /api/Jogo?busca=&idPlataforma=&idGenero=&pagina=&tamanhoPagina=
 // Devolve { itens, pagina, tamanhoPagina, totalItens, totalPaginas }.
@@ -10,22 +11,22 @@ export function listarJogos({ busca, idPlataforma, idGenero, idCondicaoJogo, pre
   if (idCondicaoJogo) params.idCondicaoJogo = idCondicaoJogo
   if (precoMaximo !== '' && precoMaximo != null) params.precoMaximo = precoMaximo
 
-  return lerDados(api.get('/Jogo', { params }))
+  return lerDados(api.get('/Jogo', { params })).then(normalizarAcentosCatalogo)
 }
 
 // GET /api/Jogo/{id}
 export function buscarJogo(id) {
-  return lerDados(api.get(`/Jogo/${id}`))
+  return lerDados(api.get(`/Jogo/${id}`)).then(normalizarAcentosCatalogo)
 }
 
 // GET /api/Plataforma
 export function listarPlataformas() {
-  return lerDados(api.get('/Plataforma'))
+  return lerDados(api.get('/Plataforma')).then(normalizarAcentosCatalogo)
 }
 
 // GET /api/Genero
 export function listarGeneros() {
-  return lerDados(api.get('/Genero'))
+  return lerDados(api.get('/Genero')).then(normalizarAcentosCatalogo)
 }
 
 export const autenticacaoApi = {
@@ -45,7 +46,7 @@ export const jogoApi = {
 }
 
 export function listarCondicoes() {
-  return lerDados(api.get('/CondicaoJogo'))
+  return lerDados(api.get('/CondicaoJogo')).then(normalizarAcentosCatalogo)
 }
 
 export const comprasApi = {
