@@ -1,15 +1,17 @@
+import { Link, useLocation } from 'react-router-dom'
 import { formatarPreco, NOME_GENERO_PROFESSOR } from '../utils/formatacao'
 import CapaCartucho from './CapaCartucho'
 import SeloCondicao from './SeloCondicao'
 
-function CartaoJogo({ jogo, aoAbrir }) {
+function CartaoJogo({ jogo }) {
+  const local = useLocation()
   const esgotado = jogo.estoque === 0
   const daColecao = jogo.nomesGeneros.includes(NOME_GENERO_PROFESSOR)
   const generos = jogo.nomesGeneros.filter((g) => g !== NOME_GENERO_PROFESSOR)
 
   return (
     <article className={`cartao-jogo h-100 ${esgotado ? 'cartao-jogo-esgotado' : ''}`}>
-      <button type="button" className="cartao-jogo-botao" onClick={() => aoAbrir(jogo.id)}>
+      <Link to={`/jogos/${jogo.id}`} state={{ origem: local.pathname + local.search + "#catalogo" }} className="cartao-jogo-botao">
         <div className="position-relative">
           <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} />
           <div className="cartao-jogo-selos">
@@ -19,7 +21,7 @@ function CartaoJogo({ jogo, aoAbrir }) {
         </div>
 
         <div className="cartao-jogo-corpo">
-          <span className="cartao-jogo-plataforma">{jogo.nomePlataforma}</span>
+          <span className="cartao-jogo-plataforma">{jogo.nomePlataforma} · {jogo.anoLancamento}</span>
           <h3 className="cartao-jogo-nome">{jogo.nome}</h3>
 
           {generos.length > 0 && <p className="cartao-jogo-generos">{generos.join(' · ')}</p>}
@@ -33,7 +35,7 @@ function CartaoJogo({ jogo, aoAbrir }) {
             )}
           </div>
         </div>
-      </button>
+      </Link>
     </article>
   )
 }

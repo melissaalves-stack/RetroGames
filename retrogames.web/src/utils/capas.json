@@ -1,0 +1,82 @@
+{
+  "Super Nintendo|Super Mario World": {
+    "arquivo": "/imagens/capas/01.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Super Mario World (USA).png"
+  },
+  "Super Nintendo|The Legend of Zelda: A Link to the Past": {
+    "arquivo": "/imagens/capas/02.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Legend of Zelda, The - A Link to the Past (USA).png"
+  },
+  "Mega Drive|Sonic the Hedgehog": {
+    "arquivo": "/imagens/capas/03.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Sonic The Hedgehog (USA).png"
+  },
+  "PlayStation|Castlevania: Symphony of the Night": {
+    "arquivo": "/imagens/capas/04.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Castlevania - Symphony of the Night (USA).png"
+  },
+  "Nintendo 64|Super Mario 64": {
+    "arquivo": "/imagens/capas/05.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Super Mario 64 (USA).png"
+  },
+  "Super Nintendo|Chrono Trigger": {
+    "arquivo": "/imagens/capas/06.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Chrono Trigger (USA).png"
+  },
+  "Mega Drive|Streets of Rage 2": {
+    "arquivo": "/imagens/capas/07.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Streets of Rage 2 (USA).png"
+  },
+  "PlayStation|Final Fantasy VII": {
+    "arquivo": "/imagens/capas/08.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Final Fantasy VII (USA).png"
+  },
+  "Game Boy|Pokémon Red": {
+    "arquivo": "/imagens/capas/09.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy/blob/f033af49af2d9761d6821aff479bb0ba5feea5e3/Named_Boxarts/Pokemon - Red Version (USA, Europe) (SGB Enhanced).png"
+  },
+  "Nintendo 64|GoldenEye 007": {
+    "arquivo": "/imagens/capas/10.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/GoldenEye 007 (USA).png"
+  },
+  "Super Nintendo|Donkey Kong Country": {
+    "arquivo": "/imagens/capas/11.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Donkey Kong Country (USA).png"
+  },
+  "Mega Drive|Phantasy Star IV": {
+    "arquivo": "/imagens/capas/12.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Phantasy Star IV (USA).png"
+  },
+  "PlayStation|Resident Evil 2": {
+    "arquivo": "/imagens/capas/13.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Resident Evil 2 (USA).png"
+  },
+  "Nintendo 64|Super Smash Bros.": {
+    "arquivo": "/imagens/capas/14.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Super Smash Bros. (USA).png"
+  },
+  "Game Boy|Tetris": {
+    "arquivo": "/imagens/capas/15.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy/blob/f033af49af2d9761d6821aff479bb0ba5feea5e3/Named_Boxarts/Tetris (World) (Rev 1).png"
+  },
+  "Sega Saturn|Nights into Dreams": {
+    "arquivo": "/imagens/capas/16.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Saturn/blob/c512bd123db1307f77b50383fb478b4ddb14fd20/Named_Boxarts/NiGHTS into Dreams... (USA, Brazil).png"
+  },
+  "Super Nintendo|Street Fighter II Turbo": {
+    "arquivo": "/imagens/capas/17.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/blob/3298e21ecddfba90a589180f81ea242d2a90d7bb/Named_Boxarts/Street Fighter II Turbo (USA).png"
+  },
+  "PlayStation|Metal Gear Solid": {
+    "arquivo": "/imagens/capas/18.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sony_-_PlayStation/blob/a92f384c16df4d022a4450c82847ef0d2dcd4175/Named_Boxarts/Metal Gear Solid (USA).png"
+  },
+  "Nintendo 64|Banjo-Kazooie": {
+    "arquivo": "/imagens/capas/19.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_64/blob/ff0badea277f2d2d15e9008b04f1a0fd6abc40a3/Named_Boxarts/Banjo-Kazooie (USA).png"
+  },
+  "Mega Drive|Virtual Racing (Inativo)": {
+    "arquivo": "/imagens/capas/20.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Virtua Racing (USA).png"
+  }
+}

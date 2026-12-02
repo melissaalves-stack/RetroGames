@@ -2,8 +2,8 @@ import api, { lerDados } from './api'
 
 // GET /api/Jogo?busca=&idPlataforma=&idGenero=&pagina=&tamanhoPagina=
 // Devolve { itens, pagina, tamanhoPagina, totalItens, totalPaginas }.
-export function listarJogos({ busca, idPlataforma, idGenero, pagina, tamanhoPagina }) {
-  const params = { pagina, tamanhoPagina }
+export function listarJogos({ busca, idPlataforma, idGenero, pagina, tamanhoPagina, incluirInativos }) {
+  const params = { pagina, tamanhoPagina, incluirInativos }
   if (busca) params.busca = busca
   if (idPlataforma) params.idPlataforma = idPlataforma
   if (idGenero) params.idGenero = idGenero
@@ -24,4 +24,39 @@ export function listarPlataformas() {
 // GET /api/Genero
 export function listarGeneros() {
   return lerDados(api.get('/Genero'))
+}
+
+export const autenticacaoApi = {
+  eu: () => lerDados(api.get('/Autenticacao/eu')),
+  entrar: (dados) => lerDados(api.post('/Autenticacao/login', dados)),
+  sair: () => lerDados(api.post('/Autenticacao/logout')),
+}
+
+export const plataformaApi = {
+  salvar: (dados, id) => lerDados(id ? api.put(`/Plataforma/${id}`, dados) : api.post('/Plataforma', dados)),
+  excluir: (id) => lerDados(api.delete(`/Plataforma/${id}`)),
+}
+
+export const jogoApi = {
+  salvar: (dados, id) => lerDados(id ? api.put(`/Jogo/${id}`, dados) : api.post('/Jogo', dados)),
+  desativar: (id) => lerDados(api.delete(`/Jogo/${id}`)),
+}
+
+export function listarCondicoes() {
+  return lerDados(api.get('/CondicaoJogo'))
+}
+
+export const comprasApi = {
+  cadastrar: (dados) => lerDados(api.post('/Autenticacao/cadastrar', dados)),
+  pedir: (itens) => lerDados(api.post('/Pedido', { itens })),
+  meus: () => lerDados(api.get('/Pedido/meus')),
+  todos: () => lerDados(api.get('/Pedido')),
+  buscar: (id) => lerDados(api.get(`/Pedido/${id}`)),
+  situacoes: () => lerDados(api.get('/SituacaoPedido')),
+  atualizarSituacao: (id, idSituacaoPedido) => lerDados(api.put(`/Pedido/${id}/situacao`, { idSituacaoPedido })),
+}
+
+export const generoApi = {
+  salvar: (dados, id) => lerDados(id ? api.put(`/Genero/${id}`, dados) : api.post('/Genero', dados)),
+  excluir: (id) => lerDados(api.delete(`/Genero/${id}`)),
 }

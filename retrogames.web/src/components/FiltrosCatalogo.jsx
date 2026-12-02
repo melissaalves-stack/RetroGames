@@ -30,7 +30,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, aoFiltrar }) {
             value={textoBusca}
             onChange={(e) => setTextoBusca(e.target.value)}
           />
-          <button type="submit" className="btn btn-neon">Buscar</button>
+          <button type="submit" className="btn btn-primario">Buscar</button>
         </div>
       </div>
 

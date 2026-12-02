@@ -1,147 +1,107 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import BarraNavegacao from './components/BarraNavegacao'
-import CartaoJogo from './components/CartaoJogo'
-import Destaque from './components/Destaque'
-import FiltrosCatalogo from './components/FiltrosCatalogo'
-import ModalDetalheJogo from './components/ModalDetalheJogo'
-import Paginacao from './components/Paginacao'
-import { listarGeneros, listarJogos, listarPlataformas } from './services/catalogoService'
-import { NOME_GENERO_PROFESSOR } from './utils/formatacao'
+import Catalogo from './pages/Catalogo'
+import DetalheJogo from './pages/DetalheJogo'
+import Login from './pages/Login'
+import { Cadastro, Carrinho, DetalhePedido, Pedidos } from './pages/Compras'
+import Jogos from './pages/Jogos'
+import Generos from './pages/Generos'
+import Plataforma from './pages/Plataforma'
+import FormularioJogo from './pages/FormularioJogo'
+import { autenticacaoApi } from './services/catalogoService'
 
-const TAMANHO_PAGINA = 12
-
-const filtroInicial = { busca: '', idPlataforma: '', idGenero: '', pagina: 1 }
-
-function rolarParaCatalogo() {
-  document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })
-}
-
-function App() {
-  const [filtro, setFiltro] = useState(filtroInicial)
-  // O resultado guarda o filtro que o gerou. Enquanto for diferente do
-  // filtro atual, a listagem está carregando.
-  const [resultado, setResultado] = useState({ filtro: null, pagina: null, erro: null })
-  const [plataformas, setPlataformas] = useState([])
-  const [generos, setGeneros] = useState([])
-  const [idJogoAberto, setIdJogoAberto] = useState(null)
-
-  // Plataformas e gêneros alimentam os filtros; carregam uma vez só.
-  useEffect(() => {
-    let ativo = true
-    Promise.all([listarPlataformas(), listarGeneros()])
-      .then(([listaPlataformas, listaGeneros]) => {
-        if (!ativo) return
-        setPlataformas(listaPlataformas)
-        setGeneros(listaGeneros)
-      })
-      .catch(() => {
-        // Sem as listas, os filtros ficam só com "Todas/Todos".
-        // O erro de conexão já aparece na listagem de jogos.
-      })
-    return () => {
-      ativo = false
-    }
-  }, [])
-
-  // Recarrega os jogos sempre que o filtro muda.
-  useEffect(() => {
-    let ativo = true
-    listarJogos({ ...filtro, tamanhoPagina: TAMANHO_PAGINA })
-      .then((pagina) => ativo && setResultado({ filtro, pagina, erro: null }))
-      .catch((erro) => ativo && setResultado({ filtro, pagina: null, erro: erro.message }))
-    return () => {
-      ativo = false
-    }
-  }, [filtro])
-
-  const carregando = resultado.filtro !== filtro
-  const pagina = resultado.pagina
-  const generoProfessor = generos.find((g) => g.nome === NOME_GENERO_PROFESSOR)
-
-  function aplicarFiltro(mudancas) {
-    setFiltro((atual) => ({ ...atual, ...mudancas, pagina: 1 }))
-  }
-
-  function mudarPagina(novaPagina) {
-    setFiltro((atual) => ({ ...atual, pagina: novaPagina }))
-    rolarParaCatalogo()
-  }
-
-  function verColecaoRomario() {
-    aplicarFiltro({ idPlataforma: '', idGenero: String(generoProfessor.id) })
-    rolarParaCatalogo()
-  }
-
-  const fecharDetalhe = useCallback(() => setIdJogoAberto(null), [])
+function Sessao({ usuario, administrador = false }) {
+  const local = useLocation()
+  if (usuario === undefined) return <p role="status" className="container py-4">Verificando sessão…</p>
+  if (!usuario) return <Navigate to={`/login?voltarPara=${encodeURIComponent(local.pathname + local.search)}`} replace />
+  if (administrador && !usuario.ehAdministrador) return <Navigate to="/" replace />
 
   return (
-    <>
-      <BarraNavegacao />
-      <Destaque aoVerColecao={verColecaoRomario} colecaoDisponivel={Boolean(generoProfessor)} />
-
-      <main className="container catalogo" id="catalogo">
-        <div className="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">
-          <h2 className="titulo-secao">Catálogo</h2>
-          {pagina && !resultado.erro && (
-            <span className="contador">
-              {pagina.totalItens} {pagina.totalItens === 1 ? 'jogo encontrado' : 'jogos encontrados'}
-            </span>
-          )}
-        </div>
-
-        <FiltrosCatalogo
-          filtro={filtro}
-          plataformas={plataformas}
-          generos={generos}
-          aoFiltrar={aplicarFiltro}
-        />
-
-        {!carregando && resultado.erro && (
-          <div className="alert alert-danger mt-4" role="alert">{resultado.erro}</div>
-        )}
-
-        {!pagina && carregando && (
-          <div className="row g-4 mt-1">
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="col-12 col-sm-6 col-lg-4 col-xl-3">
-                <div className="cartao-esqueleto" />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {pagina && !resultado.erro && (
-          <>
-            {pagina.itens.length === 0 ? (
-              <div className="vazio mt-4">
-                <p className="vazio-titulo">GAME OVER</p>
-                <p className="mb-0">Nenhum jogo encontrado com esses filtros.</p>
-              </div>
-            ) : (
-              <div className={`row g-4 mt-1 ${carregando ? 'carregando' : ''}`} aria-busy={carregando}>
-                {pagina.itens.map((jogo) => (
-                  <div key={jogo.id} className="col-12 col-sm-6 col-lg-4 col-xl-3">
-                    <CartaoJogo jogo={jogo} aoAbrir={setIdJogoAberto} />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <Paginacao pagina={pagina.pagina} totalPaginas={pagina.totalPaginas} aoMudar={mudarPagina} />
-          </>
-        )}
-      </main>
-
-      <footer className="rodape">
-        <div className="container d-flex flex-wrap justify-content-between gap-2">
-          <span>© {new Date().getFullYear()} NostalBit</span>
-          <span className="text-neon">Press start to continue</span>
-        </div>
-      </footer>
-
-      {idJogoAberto !== null && <ModalDetalheJogo idJogo={idJogoAberto} aoFechar={fecharDetalhe} />}
-    </>
+    <main className="container administracao">
+      {administrador && <nav className="d-flex gap-3 mb-4" aria-label="Administração">
+        <Link to="/admin/jogos">Jogos</Link>
+        <Link to="/admin/plataformas">Plataformas</Link>
+        <Link to="/admin/generos">Gêneros</Link>
+        <Link to="/admin/pedidos">Pedidos</Link>
+      </nav>}
+      <Outlet />
+    </main>
   )
 }
 
-export default App
+export default function App() {
+  const [usuario, definirUsuario] = useState()
+  const [erro, definirErro] = useState('')
+  const [itens, definirItens] = useState([])
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    let ativo = true
+    const expirar = () => { if (ativo) definirUsuario(null) }
+    window.addEventListener('sessao:expirada', expirar)
+    autenticacaoApi.eu().then((sessao) => { if (ativo) definirUsuario(sessao) }, expirar)
+    return () => {
+      ativo = false
+      window.removeEventListener('sessao:expirada', expirar)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (hash === '#catalogo') document.getElementById('catalogo')?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
+
+  async function sair() {
+    definirErro('')
+    try {
+      await autenticacaoApi.sair()
+      definirUsuario(null)
+    } catch (falha) {
+      definirErro(falha.message)
+    }
+  }
+
+  function adicionar(jogo) {
+    definirItens((atuais) => {
+      const item = atuais.find((entrada) => entrada.id === jogo.id)
+      const quantidade = Math.min(jogo.estoque, (item?.quantidade ?? 0) + 1)
+      const dados = { id: jogo.id, nome: jogo.nome, preco: jogo.preco, estoque: jogo.estoque, quantidade }
+      return item ? atuais.map((entrada) => entrada.id === jogo.id ? dados : entrada) : [...atuais, dados]
+    })
+  }
+
+  function ajustar(id, quantidade) {
+    definirItens((atuais) => quantidade
+      ? atuais.map((item) => item.id === id ? { ...item, quantidade } : item)
+      : atuais.filter((item) => item.id !== id))
+  }
+
+  return (
+    <>
+      <BarraNavegacao usuario={usuario} sair={sair} quantidade={itens.reduce((total, item) => total + item.quantidade, 0)} />
+      {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
+      <Routes>
+        <Route path="/" element={<Catalogo />} />
+        <Route path="/jogos/:id" element={<DetalheJogo adicionar={adicionar} />} />
+        <Route path="/login" element={<Login definirUsuario={definirUsuario} />} />
+        <Route path="/cadastrar" element={<Cadastro />} />
+        <Route path="/carrinho" element={<Carrinho itens={itens} ajustar={ajustar} limpar={() => definirItens([])} usuario={usuario} />} />
+        <Route element={<Sessao usuario={usuario} />}>
+          <Route path="/pedidos" element={<Pedidos />} />
+          <Route path="/pedidos/:id" element={<DetalhePedido />} />
+        </Route>
+        <Route element={<Sessao usuario={usuario} administrador />}>
+          <Route path="/admin/pedidos" element={<Pedidos administracao />} />
+          <Route path="/admin/jogos" element={<Jogos />} />
+          <Route path="/admin/jogos/novo" element={<FormularioJogo key="novo" />} />
+          <Route path="/admin/jogos/:id/editar" element={<FormularioJogo />} />
+          <Route path="/admin/plataformas" element={<Plataforma />} />
+          <Route path="/admin/generos" element={<Generos />} />
+        </Route>
+        <Route path="*" element={<main className="container py-5"><h1>Página não encontrada</h1><Link to="/">Voltar ao catálogo</Link></main>} />
+      </Routes>
+      <footer className="rodape"><div className="container">© {new Date().getFullYear()} RetroGames</div></footer>
+    </>
+  )
+}

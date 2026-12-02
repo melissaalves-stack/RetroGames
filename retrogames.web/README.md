@@ -1,33 +1,10 @@
-# NostalBit — frontend
+# RetroGames — front-end
 
-Vitrine da loja NostalBit, feita com React + Vite + Bootstrap 5 + Axios.
+React, React Router, Vite, Bootstrap e Axios. Consulte [as instruções da solução](../README.md) para preparar o banco e a API.
 
-## Como rodar
+O Vite serve o projeto em `http://localhost:5173` e encaminha `/api` para `http://localhost:5080`.
 
-1. Suba a API (`RetroGames.WebApi`) no perfil `http`, que responde em `http://localhost:5005`.
-2. Nesta pasta:
-
-```bash
-npm install
-npm run dev
-```
-
-3. Abra `http://localhost:5173` (a API só libera CORS para esta porta).
-
-Para apontar para outro endereço da API, crie `.env.local` nesta pasta com:
-
-```
-VITE_API_URL=http://localhost:5005/api
-```
-
-## Organização
-
-| Pasta | Conteúdo |
-| --- | --- |
-| `src/services` | Instância do Axios e chamadas da API (`/api/Jogo`, `/api/Plataforma`, `/api/Genero`) |
-| `src/components` | Barra de navegação, destaque, filtros, cartão de jogo, paginação e modal de detalhe |
-| `src/utils` | Formatação de preço e dados visuais das capas |
-| `src/index.css` | Tema NostalBit sobre as variáveis do Bootstrap |
-
-O catálogo do script `database/004_nostalbit_catalogo.sql` precisa estar carregado
-para aparecerem os jogos dos anos 80 e o gênero "Coleção Romário".
+- `src/pages` contém o catálogo, o detalhe com inspeção, a sessão, as compras e a administração.
+- `src/services` concentra o cliente Axios e as chamadas à API.
+- `src/utils/capas.json` reúne os caminhos e as fontes das capas da Coleção Romário.
+- `src/index.css` reúne o tema visual e as transformações das mídias.

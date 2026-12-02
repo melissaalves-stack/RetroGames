@@ -1,42 +1,19 @@
 function Destaque({ aoVerColecao, colecaoDisponivel }) {
   return (
     <header className="destaque" id="topo">
-      <div className="container">
-        <div className="row align-items-center g-5">
-          <div className="col-lg-7 text-center text-lg-start">
-            <p className="destaque-sobretitulo">Loja de games retrô · desde 1980</p>
-            <h1 className="destaque-titulo">
-              Volte <br className="d-none d-sm-block" />
-              ao <span className="text-neon">jogo</span>
-            </h1>
-            <p className="destaque-texto">
-              Cartuchos originais de Atari, NES, Master System e muito mais. Testados, limpos e
-              prontos para mais uma partida.
-            </p>
-            <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-              <a href="#catalogo" className="btn btn-neon btn-lg">Ver catálogo</a>
-              {colecaoDisponivel && (
-                <button type="button" className="btn btn-contorno btn-lg" onClick={aoVerColecao}>
-                  ★ Coleção Romário
-                </button>
-              )}
-            </div>
+      <div className="container destaque-grade">
+        <div className="destaque-conteudo">
+          <p className="destaque-sobretitulo">Locadora de videogames</p>
+          <h1 className="destaque-titulo">RetroGames</h1>
+          <p className="destaque-texto">Explore jogos clássicos em mídia física e veja cada cartucho ou disco de perto.</p>
+          <div className="d-flex flex-wrap gap-3">
+            <a href="#catalogo" className="btn btn-primario">Explorar catálogo →</a>
+            {colecaoDisponivel && <button className="btn btn-contorno" onClick={aoVerColecao}>Coleção Romário</button>}
           </div>
-
-          <div className="col-lg-5 d-none d-lg-block">
-            <div className="fliperama" aria-hidden="true">
-              <div className="fliperama-topo">NOSTALBIT</div>
-              <div className="fliperama-tela">
-                <span className="fliperama-placar">1UP 000000</span>
-                <span className="fliperama-moeda">INSERT COIN</span>
-              </div>
-              <div className="fliperama-controles">
-                <span className="fliperama-alavanca" />
-                <span className="fliperama-botao fliperama-botao-a" />
-                <span className="fliperama-botao fliperama-botao-b" />
-              </div>
-            </div>
-          </div>
+        </div>
+        <div className="destaque-cena">
+          <img src="/imagens/fliperama.webp" alt="Um cartucho de tênis coloca uma ficha no fliperama da locadora." />
+          <span className="destaque-faixa" aria-hidden="true" />
         </div>
       </div>
     </header>

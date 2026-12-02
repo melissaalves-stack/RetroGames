@@ -1,21 +1,20 @@
-function BarraNavegacao() {
+import { Link } from 'react-router-dom'
+
+export default function BarraNavegacao({ usuario, sair, quantidade }) {
   return (
-    <nav className="navbar navbar-expand barra-navegacao sticky-top">
-      <div className="container">
-        <a className="navbar-brand logo" href="#topo">
-          <span className="logo-moeda" aria-hidden="true" />
-          <span>
-            Nostal<span className="text-neon">Bit</span>
-          </span>
-        </a>
-        <ul className="navbar-nav ms-auto gap-3">
-          <li className="nav-item">
-            <a className="nav-link" href="#catalogo">Catálogo</a>
-          </li>
-        </ul>
+    <nav className="barra-navegacao">
+      <div className="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <Link className="logo" to="/">RetroGames</Link>
+        <div className="d-flex flex-wrap gap-3 align-items-center">
+          <Link to="/#catalogo">Catálogo</Link>
+          <Link to="/carrinho">Carrinho ({quantidade})</Link>
+          {usuario && <Link to="/pedidos">Meus pedidos</Link>}
+          {usuario?.ehAdministrador && <Link to="/admin/jogos">Administração</Link>}
+          {usuario
+            ? <button className="btn btn-contorno" onClick={sair}>Sair</button>
+            : <Link className="btn btn-contorno" to="/login">Entrar</Link>}
+        </div>
       </div>
     </nav>
   )
 }
-
-export default BarraNavegacao
