@@ -4,6 +4,8 @@ import BarraNavegacao from './components/BarraNavegacao'
 import Catalogo from './pages/Catalogo'
 import DetalheJogo from './pages/DetalheJogo'
 import Login from './pages/Login'
+import Quiz from './pages/Quiz'
+import Comparar from './pages/Comparar'
 import { Cadastro, Carrinho, DetalhePedido, Pedidos } from './pages/Compras'
 import Jogos from './pages/Jogos'
 import Generos from './pages/Generos'
@@ -34,6 +36,7 @@ export default function App() {
   const [usuario, definirUsuario] = useState()
   const [erro, definirErro] = useState('')
   const [itens, definirItens] = useState([])
+  const [comparacao, definirComparacao] = useState([null, null])
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
@@ -71,6 +74,14 @@ export default function App() {
     })
   }
 
+  function alternarComparacao(id) {
+    definirComparacao((atuais) => {
+      if (atuais.includes(id)) return atuais.map((item) => item === id ? null : item)
+      const vaga = atuais.indexOf(null)
+      return vaga === -1 ? [atuais[1], id] : atuais.map((item, indice) => indice === vaga ? id : item)
+    })
+  }
+
   function ajustar(id, quantidade) {
     definirItens((atuais) => quantidade
       ? atuais.map((item) => item.id === id ? { ...item, quantidade } : item)
@@ -79,12 +90,15 @@ export default function App() {
 
   return (
     <>
-      <BarraNavegacao usuario={usuario} sair={sair} quantidade={itens.reduce((total, item) => total + item.quantidade, 0)} />
+      <BarraNavegacao comparados={comparacao.filter(Boolean).length} usuario={usuario} sair={sair} quantidade={itens.reduce((total, item) => total + item.quantidade, 0)} />
       {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
       <Routes>
-        <Route path="/" element={<Catalogo />} />
-        <Route path="/jogos/:id" element={<DetalheJogo adicionar={adicionar} />} />
-        <Route path="/login" element={<Login definirUsuario={definirUsuario} />} />
+        <Route path="/" element={<Login usuario={usuario} definirUsuario={definirUsuario} />} />
+        <Route path="/login" element={<Login usuario={usuario} definirUsuario={definirUsuario} />} />
+        <Route path="/catalogo" element={<Catalogo comparacao={comparacao} alternarComparacao={alternarComparacao} />} />
+        <Route path="/jogos/:id" element={<DetalheJogo adicionar={adicionar} comparacao={comparacao} alternarComparacao={alternarComparacao} />} />
+        <Route path="/quiz" element={<Quiz />} />
+        <Route path="/comparar" element={<Comparar ids={comparacao} definirIds={definirComparacao} adicionar={adicionar} />} />
         <Route path="/cadastrar" element={<Cadastro />} />
         <Route path="/carrinho" element={<Carrinho itens={itens} ajustar={ajustar} limpar={() => definirItens([])} usuario={usuario} />} />
         <Route element={<Sessao usuario={usuario} />}>
@@ -99,7 +113,7 @@ export default function App() {
           <Route path="/admin/plataformas" element={<Plataforma />} />
           <Route path="/admin/generos" element={<Generos />} />
         </Route>
-        <Route path="*" element={<main className="container py-5"><h1>Página não encontrada</h1><Link to="/">Voltar ao catálogo</Link></main>} />
+        <Route path="*" element={<main className="container py-5"><h1>Página não encontrada</h1><Link to="/catalogo">Voltar ao catálogo</Link></main>} />
       </Routes>
       <footer className="rodape"><div className="container">© {new Date().getFullYear()} RetroGames</div></footer>
     </>

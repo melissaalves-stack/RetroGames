@@ -1,25 +1,27 @@
 import { useState } from 'react'
 
-function FiltrosCatalogo({ filtro, plataformas, generos, aoFiltrar }) {
+function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, colecao, aoFiltrar }) {
   // O texto da busca só é aplicado ao enviar o formulário, para não
   // chamar a API a cada tecla digitada.
   const [textoBusca, setTextoBusca] = useState(filtro.busca)
 
-  const temFiltro = filtro.busca || filtro.idPlataforma || filtro.idGenero
+  const [precoMaximo, definirPrecoMaximo] = useState(filtro.precoMaximo)
+  const temFiltro = filtro.busca || filtro.idPlataforma || filtro.idGenero || filtro.idCondicaoJogo || filtro.precoMaximo
 
   function enviarBusca(evento) {
     evento.preventDefault()
-    aoFiltrar({ busca: textoBusca.trim() })
+    aoFiltrar({ busca: textoBusca.trim(), precoMaximo })
   }
 
   function limpar() {
     setTextoBusca('')
-    aoFiltrar({ busca: '', idPlataforma: '', idGenero: '' })
+    definirPrecoMaximo('')
+    aoFiltrar({ busca: '', idPlataforma: '', idGenero: '', idCondicaoJogo: '', precoMaximo: '' })
   }
 
   return (
-    <form className="filtros row g-3 align-items-end" onSubmit={enviarBusca}>
-      <div className="col-12 col-lg-5">
+    <form className={`filtros ${colecao ? "filtros-colecao" : ""}`} onSubmit={enviarBusca}>
+      <div>
         <label htmlFor="busca" className="form-label">Buscar</label>
         <div className="input-group">
           <input
@@ -34,7 +36,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, aoFiltrar }) {
         </div>
       </div>
 
-      <div className="col-6 col-lg-3">
+      <div>
         <label htmlFor="plataforma" className="form-label">Plataforma</label>
         <select
           id="plataforma"
@@ -49,7 +51,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, aoFiltrar }) {
         </select>
       </div>
 
-      <div className="col-6 col-lg-3">
+      {!colecao && <div>
         <label htmlFor="genero" className="form-label">Gênero</label>
         <select
           id="genero"
@@ -62,9 +64,23 @@ function FiltrosCatalogo({ filtro, plataformas, generos, aoFiltrar }) {
             <option key={g.id} value={g.id}>{g.nome}</option>
           ))}
         </select>
+      </div>}
+
+      <div>
+        <label htmlFor="condicao" className="form-label">Condição</label>
+        <select id="condicao" className="form-select" value={filtro.idCondicaoJogo}
+          onChange={(evento) => aoFiltrar({ idCondicaoJogo: evento.target.value })}>
+          <option value="">Todas</option>
+          {condicoes.map((condicao) => <option key={condicao.id} value={condicao.id}>{condicao.descricao}</option>)}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="preco-maximo" className="form-label">Preço máximo (R$)</label>
+        <input id="preco-maximo" className="form-control" type="number" min="0" step="0.01"
+          placeholder="Sem limite" value={precoMaximo} onChange={(evento) => definirPrecoMaximo(evento.target.value)} />
       </div>
 
-      <div className="col-12 col-lg-1">
+      <div>
         <button
           type="button"
           className="btn btn-contorno w-100"

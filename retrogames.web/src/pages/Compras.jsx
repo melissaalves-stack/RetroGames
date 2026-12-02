@@ -61,7 +61,7 @@ export function Carrinho({ itens, ajustar, limpar, usuario }) {
     <main className="container administracao">
       <h1>Carrinho</h1>
       {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
-      {!itens.length ? <p>Seu carrinho está vazio. <Link to="/#catalogo">Ver catálogo</Link></p> : (
+      {!itens.length ? <p>Seu carrinho está vazio. <Link to="/catalogo">Ver catálogo</Link></p> : (
         <>
           <div className="table-responsive">
             <table className="table">

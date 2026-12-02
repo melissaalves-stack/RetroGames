@@ -3,7 +3,7 @@ import { formatarPreco, NOME_GENERO_PROFESSOR } from '../utils/formatacao'
 import CapaCartucho from './CapaCartucho'
 import SeloCondicao from './SeloCondicao'
 
-function CartaoJogo({ jogo }) {
+function CartaoJogo({ jogo, selecionado, alternarComparacao }) {
   const local = useLocation()
   const esgotado = jogo.estoque === 0
   const daColecao = jogo.nomesGeneros.includes(NOME_GENERO_PROFESSOR)
@@ -11,7 +11,7 @@ function CartaoJogo({ jogo }) {
 
   return (
     <article className={`cartao-jogo h-100 ${esgotado ? 'cartao-jogo-esgotado' : ''}`}>
-      <Link to={`/jogos/${jogo.id}`} state={{ origem: local.pathname + local.search + "#catalogo" }} className="cartao-jogo-botao">
+      <Link to={`/jogos/${jogo.id}`} state={{ origem: local.pathname + local.search + (local.pathname === '/catalogo' ? '#catalogo' : '') }} className="cartao-jogo-botao">
         <div className="position-relative">
           <CapaCartucho nome={jogo.nome} nomePlataforma={jogo.nomePlataforma} />
           <div className="cartao-jogo-selos">
@@ -36,6 +36,11 @@ function CartaoJogo({ jogo }) {
           </div>
         </div>
       </Link>
+      {alternarComparacao && (
+        <button className="btn btn-contorno comparar-cartao" type="button" aria-pressed={selecionado}
+          aria-label={`${selecionado ? 'Remover da comparação' : 'Comparar'}: ${jogo.nome}`}
+          onClick={() => alternarComparacao(jogo.id)}>{selecionado ? 'Selecionado para comparar' : 'Comparar'}</button>
+      )}
     </article>
   )
 }

@@ -1,6 +1,6 @@
 # RetroGames
 
-Loja didática de jogos retrô em mídia física. O catálogo público inclui a Coleção Romário, busca, filtros, paginação e inspeção interativa de cartuchos e estojos. A administração permite manter jogos, plataformas e gêneros e gerenciar pedidos.
+Loja didática de jogos retrô em mídia física. A abertura oferece login e entrada como visitante. O catálogo público inclui a Coleção Romário, busca, filtros, quiz, comparação e inspeção interativa de cartuchos e estojos. A administração permite manter jogos, plataformas e gêneros e gerenciar pedidos.
 
 ## Ambiente local
 
@@ -34,7 +34,8 @@ Abra [RetroGames](http://localhost:5173) ou [Swagger](http://localhost:5080/swag
 
 ## Fluxos para demonstrar
 
-- Abra a Coleção Romário, aplique os filtros e compartilhe a URL. Selecione um jogo e use o arraste, os botões Frente e Verso ou Abrir estojo.
+- Abra a Coleção Romário, aplique os filtros e compartilhe a URL. Selecione um jogo e arraste a mídia para girar ou use as setas do teclado dentro da área de inspeção. Para discos, use Abrir estojo.
+- Abra o quiz para receber até três recomendações disponíveis dentro do orçamento escolhido. Em Comparar, selecione dois jogos para ver preço, plataforma, condição, mídia, gênero e estoque lado a lado.
 - Entre com o administrador do `.env` e experimente incluir, alterar e desativar jogos, manter plataformas e gêneros e alterar a situação de pedidos.
 - Crie uma conta de cliente, adicione um jogo disponível ao carrinho e finalize. O pedido registra o preço da compra. O estoque só é baixado se todos os itens do pedido puderem ser atendidos.
 - Faça logout e confira que as operações de administração exigem autenticação. Um cliente autenticado só vê os próprios pedidos.

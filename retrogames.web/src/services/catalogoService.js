@@ -2,11 +2,13 @@ import api, { lerDados } from './api'
 
 // GET /api/Jogo?busca=&idPlataforma=&idGenero=&pagina=&tamanhoPagina=
 // Devolve { itens, pagina, tamanhoPagina, totalItens, totalPaginas }.
-export function listarJogos({ busca, idPlataforma, idGenero, pagina, tamanhoPagina, incluirInativos }) {
+export function listarJogos({ busca, idPlataforma, idGenero, idCondicaoJogo, precoMaximo, pagina, tamanhoPagina, incluirInativos }) {
   const params = { pagina, tamanhoPagina, incluirInativos }
   if (busca) params.busca = busca
   if (idPlataforma) params.idPlataforma = idPlataforma
   if (idGenero) params.idGenero = idGenero
+  if (idCondicaoJogo) params.idCondicaoJogo = idCondicaoJogo
+  if (precoMaximo !== '' && precoMaximo != null) params.precoMaximo = precoMaximo
 
   return lerDados(api.get('/Jogo', { params }))
 }
@@ -59,4 +61,14 @@ export const comprasApi = {
 export const generoApi = {
   salvar: (dados, id) => lerDados(id ? api.put(`/Genero/${id}`, dados) : api.post('/Genero', dados)),
   excluir: (id) => lerDados(api.delete(`/Genero/${id}`)),
+}
+
+export async function listarCatalogoCompleto() {
+  const primeiro = await listarJogos({ pagina: 1, tamanhoPagina: 100 })
+  const jogos = [...primeiro.itens]
+  for (let pagina = 2; pagina <= primeiro.totalPaginas; pagina++) {
+    const resposta = await listarJogos({ pagina, tamanhoPagina: 100 })
+    jogos.push(...resposta.itens)
+  }
+  return jogos
 }

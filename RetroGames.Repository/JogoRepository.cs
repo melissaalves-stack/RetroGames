@@ -5,7 +5,7 @@ namespace RetroGames.Repository;
 
 public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), IJogoRepository
 {
-    public async Task<(List<Jogo> Itens, int Total)> ListarAsync(string? busca, int? idPlataforma, List<int>? idsJogos, bool incluirInativos, int pagina, int tamanhoPagina)
+    public async Task<(List<Jogo> Itens, int Total)> ListarAsync(string? busca, int? idPlataforma, List<int>? idsJogos, bool incluirInativos, int pagina, int tamanhoPagina, int? idCondicaoJogo = null, decimal? precoMaximo = null)
     {
         if (idsJogos is { Count: 0 }) return ([], 0);
 
@@ -29,11 +29,14 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
             OndeClauses.Add($"co_seq_jogo IN ({string.Join(",", idsJogos.Select((_, indice) => $"@jogo{indice}"))})");
         }
 
+        if (idCondicaoJogo.HasValue) OndeClauses.Add("co_condicao_jogo = @idCondicao");
+        if (precoMaximo.HasValue) OndeClauses.Add("vl_preco <= @precoMaximo");
+
         var filtroSql = OndeClauses.Count > 0 ? " WHERE " + string.Join(" AND ", OndeClauses) : "";
 
         var sqlTotal = "SELECT COUNT(*) FROM tb_jogo" + filtroSql;
         await using var cmdTotal = CriarComando(conexao, sqlTotal);
-        AdicionarParametrosFiltro(cmdTotal, busca, idPlataforma, idsJogos);
+        AdicionarParametrosFiltro(cmdTotal, busca, idPlataforma, idsJogos, idCondicaoJogo, precoMaximo);
         var total = Convert.ToInt32(await cmdTotal.ExecuteScalarAsync());
 
         var offset = (pagina - 1L) * tamanhoPagina;
@@ -45,7 +48,7 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
                            LIMIT @tamanhoPagina OFFSET @offset";
 
         await using var cmdListar = CriarComando(conexao, sqlListar);
-        AdicionarParametrosFiltro(cmdListar, busca, idPlataforma, idsJogos);
+        AdicionarParametrosFiltro(cmdListar, busca, idPlataforma, idsJogos, idCondicaoJogo, precoMaximo);
         AdicionarParametro(cmdListar, "@tamanhoPagina", tamanhoPagina);
         AdicionarParametro(cmdListar, "@offset", offset);
 
@@ -111,8 +114,11 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
         await comando.ExecuteNonQueryAsync();
     }
 
-    private static void AdicionarParametrosFiltro(MySqlCommand comando, string? busca, int? idPlataforma, List<int>? idsJogos)
+    private static void AdicionarParametrosFiltro(MySqlCommand comando, string? busca, int? idPlataforma, List<int>? idsJogos,
+        int? idCondicaoJogo, decimal? precoMaximo)
     {
+        if (idCondicaoJogo.HasValue) AdicionarParametro(comando, "@idCondicao", idCondicaoJogo.Value);
+        if (precoMaximo.HasValue) AdicionarParametro(comando, "@precoMaximo", precoMaximo.Value);
         if (idsJogos is not null)
         {
             for (var indice = 0; indice < idsJogos.Count; indice++)

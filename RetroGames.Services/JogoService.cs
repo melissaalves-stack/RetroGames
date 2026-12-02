@@ -26,15 +26,15 @@ public class JogoService : IJogoService
                 .ToList();
         }
 
-        // Adaptado exatamente para a assinatura do seu JogoRepository:
-        // ListarAsync(string? busca, int? idPlataforma, List<int>? idsJogos, bool incluirInativos, int pagina, int tamanhoPagina)
         var (jogos, total) = await _repositorio.Jogo.ListarAsync(
             filtro.Busca,
             filtro.IdPlataforma,
             idsJogos,
             filtro.IncluirInativos,
             filtro.Pagina,
-            filtro.TamanhoPagina);
+            filtro.TamanhoPagina,
+            filtro.IdCondicaoJogo,
+            filtro.PrecoMaximo);
 
         var detalhes = await MontarDetalhesAsync(jogos);
         return (detalhes, total);
