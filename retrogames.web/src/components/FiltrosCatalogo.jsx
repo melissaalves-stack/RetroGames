@@ -21,7 +21,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, aoFiltrar })
 
   return (
     <form className="filtros filtros-catalogo" onSubmit={enviarBusca} data-dev="filtros">
-      <div>
+      <div data-dev="busca">
         <label htmlFor="busca" className="form-label">Buscar</label>
         <div className="input-group">
           <input
@@ -36,7 +36,7 @@ function FiltrosCatalogo({ filtro, plataformas, generos, condicoes, aoFiltrar })
         </div>
       </div>
 
-      <div>
+      <div data-dev="plataforma">
         <label htmlFor="plataforma" className="form-label">Plataforma</label>
         <select
           id="plataforma"

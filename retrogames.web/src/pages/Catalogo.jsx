@@ -115,7 +115,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
         )}
 
         {!pagina && carregando && (
-          <div className="row g-4 mt-1">
+          <div className="row g-4 mt-1" data-dev="resultados">
             {Array.from({ length: 8 }, (_, i) => (
               <div key={i} className="col-12 col-sm-6 col-lg-4">
                 <div className="cartao-esqueleto" />

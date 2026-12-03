@@ -6,8 +6,10 @@ const guias = [
     ['sessao', 'Sessão e acesso', 'React envia as credenciais à API. O ASP.NET Core mantém a sessão em cookie HttpOnly e SameSite=Strict. O visitante pode consultar o catálogo público.'],
   ]],
   [/^\/catalogo$/, [
-    ['filtros', 'Filtros e paginação', 'O React guarda os filtros na URL e o Axios consulta GET /api/Jogo. O repositório usa MySqlConnector e parâmetros SQL para filtrar e paginar no MySQL 8.'],
-    ['catalogo', 'Catálogo público', 'A API exclui os títulos inativos das consultas públicas. Os resultados abastecem a vitrine e a listagem paginada.'],
+    ['plataforma', 'Filtro de plataforma', 'A seleção altera idPlataforma na URL. O Axios envia o filtro para a API e o catálogo refaz a consulta.'],
+    ['busca', 'GET /api/Jogo', 'Ao enviar a busca, o controller recebe os parâmetros e chama o serviço de jogos. A resposta traz responseCode, data e errorMessage.'],
+    ['resultados', 'Visibilidade dos jogos', 'A consulta pública inclui os jogos ativos. A API considera o perfil autenticado para permitir ao administrador consultar inativos.'],
+    ['filtros', 'Consulta ao banco', 'O React guarda os filtros na URL e o Axios consulta GET /api/Jogo. O repositório usa MySqlConnector e parâmetros SQL para filtrar e paginar no MySQL 8.'],
   ]],
   [/^\/jogos\//, [
     ['midia', 'Inspeção da mídia', 'Eventos de ponteiro e teclado controlam a rotação. Faces, arestas e o estojo são montados com transformações CSS 3D.'],
@@ -30,6 +32,7 @@ const guias = [
 export default function ModoDev({ fechar }) {
   const { pathname } = useLocation()
   const notas = guias.find(([rotas]) => rotas.test(pathname))?.[1] ?? []
+  const [aba, definirAba] = useState('Consulta')
   const [realce, definirRealce] = useState(null)
   const [aviso, definirAviso] = useState('')
 
@@ -38,42 +41,56 @@ export default function ModoDev({ fechar }) {
     const alvo = document.querySelector(`[data-dev="${realce.alvo}"]`)
     if (!alvo) return
 
+    alvo.dataset.ponto = realce.numero
     alvo.classList.add('dev-alvo')
     alvo.scrollIntoView({ block: 'center', behavior: 'instant' })
-    return () => alvo.classList.remove('dev-alvo')
+    return () => { alvo.classList.remove('dev-alvo'); delete alvo.dataset.ponto }
   }, [pathname, realce])
 
-  function apontar(alvo) {
+  function apontar(alvo, numero) {
     if (!document.querySelector(`[data-dev="${alvo}"]`)) {
       definirAviso('Abra a seção ou aguarde os dados carregarem para destacar este ponto.')
       return
     }
 
     definirAviso('')
-    definirRealce({ pagina: pathname, alvo })
+    definirRealce({ pagina: pathname, alvo, numero })
   }
 
   return (
     <aside className="modo-dev" aria-label="Modo Dev">
       <header>
-        <strong>Modo Dev</strong>
-        <button type="button" className="btn btn-sm btn-outline-light" onClick={fechar}>Fechar</button>
+        <strong>{pathname === '/catalogo' ? 'Por dentro do catálogo' : 'Modo Dev'}</strong>
+        <button type="button" className="btn btn-sm btn-outline-dark" onClick={fechar}>Fechar</button>
       </header>
-      <p className="dev-fluxo">React + Vite + Bootstrap → Axios → API .NET 10 → Serviços → Repositórios → MySQL 8</p>
-      <details>
-        <summary>Arquitetura e testes</summary>
-        <p>Controllers recebem HTTP e devolvem envelopes JSON. Serviços aplicam regras de negócio. Repositórios acessam o banco com MySqlConnector. A solução inclui testes unitários com xUnit e Moq.</p>
-      </details>
-      <ul key={pathname}>
-        {notas.map(([alvo, titulo, texto]) => (
+      <div className="dev-abas" role="group" aria-label="Assunto">
+        {['Consulta', 'Regras', 'Sessão'].map((nome) => (
+          <button key={nome} type="button" aria-pressed={aba === nome} onClick={() => {
+            definirAba(nome); definirRealce(null); definirAviso('')
+          }}>{nome}</button>
+        ))}
+      </div>
+      {aba === 'Consulta' && <ol className="dev-lista">
+        {notas.map(([alvo, titulo, texto], indice) => (
           <li key={alvo}>
-            <button type="button" className="dev-nota" onClick={() => apontar(alvo)}
+            <button type="button" className="dev-nota" onClick={() => apontar(alvo, indice + 1)}
               aria-pressed={realce?.pagina === pathname && realce.alvo === alvo}>
-              <strong>↗ {titulo}</strong><span>{texto}</span>
+              <strong>{indice + 1} ↗ {titulo}</strong><span>{texto}</span>
             </button>
           </li>
         ))}
-      </ul>
+      </ol>}
+      {aba === 'Regras' && <div className="dev-texto">
+        <h3>Quem decide o quê?</h3>
+        <p>FluentValidation verifica o formato dos dados de entrada. O serviço aplica as regras de negócio e identifica conflitos, como nomes duplicados.</p>
+        <p>Na compra, o serviço verifica o estoque e registra o pedido e seus itens em uma transação. O preço unitário gravado preserva o histórico.</p>
+      </div>}
+      {aba === 'Sessão' && <div className="dev-texto">
+        <h3>Do login à administração</h3>
+        <p>O ASP.NET Core verifica o hash da senha e emite um cookie HttpOnly com SameSite=Strict. Ao abrir o site, o React consulta GET /api/Autenticacao/eu.</p>
+        <p>O visitante acessa as consultas públicas. As gravações administrativas exigem a política de administrador na API. Uma compra exige sessão autenticada.</p>
+      </div>}
+      <p className="dev-fluxo">React → Axios → API .NET 10 → Service → Repository → MySQL 8</p>
       {aviso && <p role="status">{aviso}</p>}
     </aside>
   )
