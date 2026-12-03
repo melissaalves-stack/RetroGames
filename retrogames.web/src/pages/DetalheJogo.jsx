@@ -50,8 +50,8 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
                 <InspecaoMidia key={id} jogo={jogo} />
                 {arte?.personagem && <img className="jogo-personagem" src={`/imagens/personagens/${arte.personagem}`} alt={arte.descricao} draggable="false" />}
                 <div className="jogo-creditos">
-                  {capa && <a className="jogo-fonte-arte" href={capa.fonte} target="_blank" rel="noreferrer">Fonte da capa ↗</a>}
-                  {arte?.fonte && <a className="jogo-fonte-arte" href={arte.fonte} target="_blank" rel="noreferrer">Fonte do personagem ↗</a>}
+                  {capa && <a className="jogo-fonte-arte" href={capa.fonte} rel="noreferrer">Fonte da capa ↗</a>}
+                  {arte?.fonte && <a className="jogo-fonte-arte" href={arte.fonte} rel="noreferrer">Fonte do personagem ↗</a>}
                 </div>
               </div>
               <div className="detalhe-dados" data-dev="compra">
@@ -74,7 +74,7 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
                 {opcaoJogavel && (
                   <div className="mt-3">
                     <a className="btn btn-contorno w-100" href={opcaoJogavel.url}
-                      target="_blank" rel="noopener noreferrer" aria-describedby="edicao-jogavel">
+                      rel="noopener noreferrer" aria-describedby="edicao-jogavel">
                       Testar jogo no navegador ↗
                     </a>
                     <small id="edicao-jogavel">{opcaoJogavel.edicao} · Site externo: {opcaoJogavel.provedor}</small>
