@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import motivos from '../utils/motivos.json'
 import capas from '../utils/capas.json'
 import jogarOnline from '../utils/jogarOnline.json'
 import InspecaoMidia from '../components/InspecaoMidia'
@@ -32,6 +33,7 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
     <main className={`pagina-detalhe estante-detalhe jogo-pagina ${jogo ? `tema-${cenarioJogo(jogo)}` : ''} ${arte ? `arte-${arte.tema}` : ''}`}>
       <div className="jogo-cenario-global" aria-hidden="true">
         <span /><span /><span />
+        {motivos[chaveJogo] && <img className="motivo-jogo" src={motivos[chaveJogo]} alt="" />}
       </div>
       <div className="container jogo-conteudo">
         <Link to={local.state?.origem ?? '/catalogo'}>← Voltar ao catálogo</Link>

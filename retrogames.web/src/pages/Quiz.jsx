@@ -57,6 +57,10 @@ export default function Quiz() {
       <header className="quiz-cabecalho" data-dev="quiz">
         <h1 className="titulo-secao">Qual é o seu jogo perfeito?</h1>
         <p>Quatro escolhas para descobrir o que jogar.</p>
+        <ol className="quiz-etapas" aria-label="Etapas do quiz">
+          {['Estilo', 'Mídia', 'Época', 'Orçamento'].map((rotulo, indice) =>
+            <li key={rotulo} aria-current={indice === etapa ? 'step' : undefined}>{rotulo}</li>)}
+        </ol>
       </header>
       {pergunta ? (
         <section className="fliperama-quiz" aria-labelledby="pergunta-quiz">

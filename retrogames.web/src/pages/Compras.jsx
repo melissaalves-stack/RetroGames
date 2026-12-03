@@ -25,8 +25,8 @@ export function Cadastro() {
   }
 
   return (
-    <main className="container pagina-login">
-      <form className="painel-formulario" data-dev="sessao" onSubmit={cadastrar}>
+    <main className="balcao-locadora cadastro-locadora">
+      <form className="bilhete-locadora" data-dev="sessao" onSubmit={cadastrar}>
         <h1>Criar conta</h1>
         {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
         <label className="form-label">Nome<input name="nome" className="form-control" autoComplete="name" required maxLength={100} /></label>
@@ -58,7 +58,8 @@ export function Carrinho({ itens, ajustar, limpar, usuario }) {
   }
 
   return (
-    <main className="container administracao" data-dev="pedido">
+    <main className="balcao-locadora carrinho-locadora" data-dev="pedido">
+      <section className="bilhete-locadora">
       <h1>Carrinho</h1>
       {erro && <p role="alert" className="alert alert-danger">{erro}</p>}
       {!itens.length ? <p>Seu carrinho está vazio. <Link to="/catalogo">Ver catálogo</Link></p> : (
@@ -89,6 +90,7 @@ export function Carrinho({ itens, ajustar, limpar, usuario }) {
             <Link className="btn btn-primario" to="/login?voltarPara=%2Fcarrinho">Entrar para finalizar</Link>}
         </>
       )}
+      </section>
     </main>
   )
 }

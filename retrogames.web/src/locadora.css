@@ -1,0 +1,83 @@
+/* Peças físicas da locadora: a estante, o balcão e os comprovantes. */
+:root {
+  --petroleo: #082d30;
+  --tinta: #12292b;
+  --papel-locadora: #f7e3b7;
+  --ambar: #ffc16a;
+}
+#root { background: var(--petroleo); }
+.barra-navegacao, .rodape { background: #06292d; color: #fff0c8; }
+.balcao-locadora {
+  --foto-balcao: url('/imagens/balcao.webp');
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  min-height: 75svh;
+  padding: clamp(1rem,4vw,5rem);
+  gap: clamp(1rem,3vw,3rem);
+  background: linear-gradient(90deg, transparent 20%, #06292dc9 65%), var(--foto-balcao) left center / cover;
+}
+.bilhete-locadora {
+  grid-column: 2;
+  min-width: 0;
+  padding: clamp(1rem,3vw,3rem);
+  background: linear-gradient(120deg, #fff1cd, var(--papel-locadora));
+  color: var(--tinta);
+  border-radius: .4rem;
+  border-block: 4px double #a07a46;
+  box-shadow: 0 14px 35px #03181780;
+}
+.bilhete-locadora h1 { font-size: clamp(2.4rem,5vw,4.8rem); line-height: 1; font-style: italic; margin-bottom: 1.2rem; }
+.bilhete-locadora .form-label { display: block; font-weight: 650; }
+.bilhete-locadora .form-control, .bilhete-locadora .form-select { background-color: #fff7e8; border-color: #b59e73; }
+.bilhete-locadora .table-responsive { max-width: 100%; }
+.cadastro-locadora form { display: grid; gap: .7rem; }
+.carrinho-locadora { --foto-balcao: url('/imagens/cesta.webp'); }
+.pedidos-locadora { --foto-balcao: url('/imagens/comprovantes.webp'); }
+.gestao-locadora { grid-template-columns: minmax(0, .32fr) minmax(0, 1fr); }
+.gestao-locadora nav { flex-wrap: wrap; padding-bottom: .75rem; border-bottom: 2px solid #967342; }
+.gestao-locadora nav a { padding: .4rem .85rem; border-radius: .3rem; background: var(--petroleo); color: #fff1cb; }
+.estante-catalogo { background: #082d30; }
+.estante-catalogo .cartao-jogo .midia-palco, .comparar-peca .midia-palco {
+  background: #152625 url('/imagens/prateleira.webp') center bottom / 100% 100% no-repeat;
+}
+.estante-catalogo .cartao-jogo .midia-palco::before { display: none; }
+.estante-catalogo .cartao-jogo { border-color: #8a673d; background: #0b2426; }
+.estante-catalogo .cartao-jogo-corpo { color: #ffedc1; background: #103134; border-top: 2px solid #ba813b; }
+.estante-catalogo .cartao-jogo-corpo .preco { background: #ffe7ae; color: #2c251e; border-radius: .2rem; padding: .1em .45em; }
+.comparar-pagina { color: #ffedc1; padding-block: 2rem; }
+.comparar-cabecalho, .comparar-pagina .titulo-secao { color: inherit; }
+.comparar-peca { background: #12383b; color: #fff0cb; border: 1px solid #ae8955; }
+.comparar-jogo h2 { color: #fff0cb; }
+.quiz-pagina { background: radial-gradient(ellipse at 35% 35%, #245054, #061f21 77%); color: #fff1c9; }
+.quiz-cabecalho .titulo-secao { color: inherit; }
+.quiz-etapas { display: flex; flex-wrap: wrap; gap: .5em 1.4em; justify-content: center; list-style-position: inside; padding: 0; margin-block: 1.5rem; color: #decbaa; }
+.quiz-etapas [aria-current] { color: #ffcc64; font-weight: 800; border-bottom: 2px solid; }
+.quiz-resultado a, .quiz-pagina .botao-voltar-quiz { color: #ffe2a4; }
+.quiz-resultado .cartao-jogo-botao { color: #112b33; }
+.motivo-jogo { position: absolute; width: clamp(175px,32vw,550px); height: 60%; object-fit: contain; left: -2%; bottom: 1%; filter: drop-shadow(0 12px 10px #00151ba8); }
+.jogo-pagina .jogo-manchete { max-width: 80%; }
+.jogo-pagina .inspecao-palco { margin-left: 12%; }
+@media(min-width: 900px) {
+  .quiz-pagina:has(.fliperama-quiz) { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: center; padding-inline: 5%; }
+  .quiz-pagina:has(.fliperama-quiz) .quiz-cabecalho { grid-column: 2; grid-row: 1; text-align: left; padding: 1.5rem; }
+  .quiz-pagina:has(.fliperama-quiz) .fliperama-quiz { grid-column: 1; grid-row: 1; }
+  .quiz-etapas { justify-content: flex-start; }
+}
+@media(max-width: 800px) {
+  .balcao-locadora { grid-template-columns: minmax(0,1fr); padding: clamp(135px,30vw,210px) .7rem 1rem; background-size: auto, 100% auto; background-position: top; background-repeat: no-repeat; }
+  .bilhete-locadora { grid-column: 1; }
+  .motivo-jogo { top: 10%; bottom: auto; width: 36%; height: 32%; }
+  .jogo-pagina .jogo-manchete { max-width: 100%; }
+}
+.mostruario-interativo { margin-block: .4rem .9rem; }
+.mostruario-interativo summary { width: fit-content; color: #ffdc97; font-weight: 700; cursor: pointer; }
+@media (min-width: 1000px) {
+  .estante-catalogo .catalogo-grade { display: grid; grid-template-columns: minmax(185px, 230px) minmax(0,1fr); gap: 1.6rem; }
+  .estante-catalogo .filtros-catalogo {
+    display: grid; grid-template-columns: minmax(0,1fr); align-self: start;
+    background: var(--papel-locadora); color: var(--tinta); border: 2px solid #d5ad70;
+    box-shadow: 0 .6rem 1.2rem #00141966;
+  }
+  .estante-catalogo .filtros-catalogo .btn-contorno { color: var(--tinta); border-color: #775b37; }
+}

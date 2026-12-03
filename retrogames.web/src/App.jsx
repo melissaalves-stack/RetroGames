@@ -21,7 +21,8 @@ function Sessao({ usuario, administrador = false }) {
   if (administrador && !usuario.ehAdministrador) return <Navigate to="/" replace />
 
   return (
-    <main className="container administracao" data-dev={administrador ? "administracao" : "pedido"}>
+    <main className={`administracao balcao-locadora ${administrador ? "gestao-locadora" : "pedidos-locadora"}`} data-dev={administrador ? "administracao" : "pedido"}>
+      <div className="bilhete-locadora">
       {administrador && <nav className="d-flex gap-3 mb-4" aria-label="Administração">
         <Link to="/admin/jogos">Jogos</Link>
         <Link to="/admin/plataformas">Plataformas</Link>
@@ -29,6 +30,7 @@ function Sessao({ usuario, administrador = false }) {
         <Link to="/admin/pedidos">Pedidos</Link>
       </nav>}
       <Outlet />
+      </div>
     </main>
   )
 }

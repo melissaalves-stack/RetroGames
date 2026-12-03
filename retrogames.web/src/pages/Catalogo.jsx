@@ -90,7 +90,9 @@ function Catalogo({ comparacao, alternarComparacao }) {
           aoFiltrar={aplicarFiltro} />
         <div>
         {destaque && (
-          <div className="catalogo-vitrine mb-4">
+          <details className="mostruario-interativo">
+            <summary>Inspecionar os destaques em 3D</summary>
+            <div className="catalogo-vitrine mb-4">
             <div>
               <InspecaoMidia key={destaque.id} jogo={destaque} capa={fichaCapa(destaque)} compacto />
               <Link to={`/jogos/${destaque.id}`} state={{ origem: local.pathname + local.search + '#catalogo' }} className="catalogo-destaque-link">
@@ -107,7 +109,8 @@ function Catalogo({ comparacao, alternarComparacao }) {
                 </button>
               ))}
             </div>
-          </div>
+            </div>
+          </details>
         )}
 
         {!carregando && resultado.erro && (
@@ -115,7 +118,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
         )}
 
         {!pagina && carregando && (
-          <div className="row g-4 mt-1" data-dev="resultados">
+          <div className="row g-4 mt-1">
             {Array.from({ length: 8 }, (_, i) => (
               <div key={i} className="col-12 col-sm-6 col-lg-4">
                 <div className="cartao-esqueleto" />
@@ -132,7 +135,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
                 <p className="mb-0">Nenhum jogo encontrado com esses filtros.</p>
               </div>
             ) : (
-              <div className={`row g-4 mt-1 ${carregando ? 'carregando' : ''}`} aria-busy={carregando}>
+              <div className={`row g-4 mt-1 ${carregando ? 'carregando' : ''}`} aria-busy={carregando} data-dev="resultados">
                 {pagina.itens.map((jogo) => (
                   <div key={jogo.id} className="col-12 col-sm-6 col-lg-4">
                     <CartaoJogo jogo={jogo} selecionado={comparacao.includes(jogo.id)} alternarComparacao={alternarComparacao} />
