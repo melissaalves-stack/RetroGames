@@ -91,7 +91,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .barra-navegacao .btn-contorno { --bs-btn-color: var(--creme); --bs-btn-border-color: var(--creme); }
 .midia-rotulo:has(img) { padding: 0; background: #353b41; }
-.midia-rotulo img { width: 100%; height: 100%; object-fit: contain; }
+.midia-rotulo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 
 /* Abertura, coleção e experiências */
 .abertura {
@@ -488,32 +488,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .estante-catalogo .cartao-jogo {
   --base-estante: #d39428;
   --base-escura: #9b600e;
-  --letra-estante: #17222a;
-  background: #0b2638;
-  border: 1px solid #3d5865;
-  border-radius: .35rem;
+  background: #102837;
+  border: 1px solid #415662;
+  border-radius: .65rem;
+  overflow: hidden;
+  box-shadow: 0 .75rem 1.5rem #030e1852;
 }
-.estante-catalogo .row > :nth-child(3n+2) .cartao-jogo { --base-estante: #c24b34; --base-escura: #7c271d; --letra-estante: #fff4d2; }
-.estante-catalogo .row > :nth-child(3n+3) .cartao-jogo { --base-estante: #36556a; --base-escura: #1d3546; --letra-estante: #fff4d2; }
-.estante-catalogo .cartao-jogo-botao { color: var(--letra-estante); }
+.estante-catalogo .row > :nth-child(3n+2) .cartao-jogo { --base-estante: #c24b34; --base-escura: #7c271d; }
+.estante-catalogo .row > :nth-child(3n+3) .cartao-jogo { --base-estante: #36556a; --base-escura: #1d3546; }
+.estante-catalogo .cartao-jogo-botao { color: var(--estante-creme); }
 .estante-catalogo .cartao-jogo .midia-palco {
   position: relative;
   isolation: isolate;
   min-height: clamp(195px, 18vw, 252px);
-  background: radial-gradient(ellipse at 50% 45%, #234659, #082030 72%);
+  background:
+    radial-gradient(ellipse at 50% 23%, color-mix(in srgb, var(--base-estante) 28%, transparent), transparent 60%),
+    repeating-linear-gradient(90deg, transparent 0 31px, #ffffff09 32px 33px),
+    linear-gradient(#183746, #081b27 79%);
 }
 .estante-catalogo .cartao-jogo .midia-palco::before {
   content: '';
   position: absolute;
-  inset: 60% 0 -1px;
-  background: linear-gradient(160deg, var(--base-estante) 25%, var(--base-escura));
-  clip-path: polygon(12% 0, 100% 0, 91% 100%, 0 100%);
+  inset: 65% 5% 8%;
+  background: linear-gradient(180deg, var(--base-estante) 0 68%, var(--base-escura) 69% 100%);
+  clip-path: polygon(13% 0, 87% 0, 100% 70%, 100% 100%, 0 100%, 0 70%);
   z-index: -1;
 }
 .estante-catalogo .cartao-jogo .midia { scale: 1.15; }
 .estante-catalogo .cartao-jogo-corpo {
-  background: var(--base-estante);
-  padding: .75rem 1rem 1rem;
+  background: linear-gradient(110deg, #173747, #102837 65%);
+  border-top: 2px solid var(--base-estante);
+  padding: 1rem 1.15rem;
 }
 .estante-catalogo .cartao-jogo-plataforma,
 .estante-catalogo .cartao-jogo-generos,
@@ -867,7 +872,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .estante-catalogo .filtros-catalogo .input-group > input { width: 1%; border-radius: .35rem 0 0 .35rem; }
 .estante-catalogo .filtros-catalogo .input-group > button { width: auto; border-radius: 0 .35rem .35rem 0; }
 .estante-catalogo .cartao-jogo .midia-palco { min-height: clamp(205px, 21vw, 310px); }
-.estante-catalogo .cartao-jogo .midia { scale: 1.45; }
+.estante-catalogo .cartao-jogo .midia {
+  scale: 1.65;
+  transition: transform 260ms ease;
+}
+.estante-catalogo .cartao-jogo-botao:hover .midia,
+.estante-catalogo .cartao-jogo-botao:focus-visible .midia {
+  transform: translateY(-5px) rotateY(-3deg) rotateZ(-3deg);
+}
+.estante-catalogo .estante-ver-jogo { color: #ffd585; }
+.estante-catalogo .cartao-jogo-corpo .preco { color: #ffd585; font-size: 1.3rem; }
+.estante-catalogo .cartao-jogo-generos,
+.estante-catalogo .cartao-jogo-plataforma { color: #e0d4b7; }
 .estante-catalogo .cartao-jogo-corpo { box-shadow: inset 0 5px 0 #1a20213e; }
 .estante-catalogo .cartao-jogo-nome { font-style: italic; }
 .estante-catalogo .catalogo-vitrine { margin-top: .6rem; }
