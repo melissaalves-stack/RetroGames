@@ -154,5 +154,6 @@ Os preços são demonstrativos. Consulte a [pesquisa de preços](docs/PRECOS.md)
 - `RetroGames.WebApi` contém controllers, validação, sessão por cookie e envelopes.
 - `retrogames.web/src/pages` contém as páginas React. A inspeção usa eventos de ponteiro e transformações CSS.
 - `retrogames.web/src/utils/capas.json` registra as fontes e edições das capas de referência do catálogo. As capas ilustram as edições e os modelos de mídia são representações visuais.
+- As fichas dos jogos de exemplo oferecem **Testar jogo no navegador**. O arquivo `retrogames.web/src/utils/jogarOnline.json` associa cada título e plataforma à página externa e informa a edição jogável.
 
 Execute `dotnet test` na raiz e `npm run lint` e `npm run build` em `retrogames.web`.

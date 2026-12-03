@@ -82,5 +82,101 @@
   "Mega Drive|Altered Beast": {
     "arquivo": "/imagens/capas/altered-beast.webp",
     "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Altered Beast (USA, Europe).png"
+  },
+  "Atari 2600|Space Invaders": {
+    "arquivo": "/imagens/capas/space-invaders.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Atari_-_2600/blob/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/Space Invaders (USA).png"
+  },
+  "Atari 2600|Pac-Man": {
+    "arquivo": "/imagens/capas/pac-man.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Atari_-_2600/blob/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/Pac-Man (USA).png"
+  },
+  "Atari 2600|Pitfall!": {
+    "arquivo": "/imagens/capas/pitfall.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Atari_-_2600/blob/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/Pitfall! - Pitfall Harry's Jungle Adventure (USA).png"
+  },
+  "Atari 2600|River Raid": {
+    "arquivo": "/imagens/capas/river-raid.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Atari_-_2600/blob/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/River Raid (USA).png"
+  },
+  "Atari 2600|Frogger": {
+    "arquivo": "/imagens/capas/frogger.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Atari_-_2600/blob/8c91fd5d4cdadb6e66e146ab5b5334aebd3c82e9/Named_Boxarts/Frogger (USA).png"
+  },
+  "NES|Duck Hunt": {
+    "arquivo": "/imagens/capas/duck-hunt.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Duck Hunt (World).png"
+  },
+  "NES|Excitebike": {
+    "arquivo": "/imagens/capas/excitebike.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Excitebike (Japan, USA) (En).png"
+  },
+  "NES|Super Mario Bros.": {
+    "arquivo": "/imagens/capas/super-mario-bros.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Super Mario Bros. (World).png"
+  },
+  "NES|The Legend of Zelda": {
+    "arquivo": "/imagens/capas/the-legend-of-zelda.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Legend of Zelda, The (USA).png"
+  },
+  "NES|Metroid": {
+    "arquivo": "/imagens/capas/metroid.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Metroid (USA).png"
+  },
+  "NES|Castlevania": {
+    "arquivo": "/imagens/capas/castlevania.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Castlevania (USA).png"
+  },
+  "NES|Mike Tyson's Punch-Out!!": {
+    "arquivo": "/imagens/capas/mike-tyson-s-punch-out.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Mike Tyson's Punch-Out!! (Japan, USA) (En).png"
+  },
+  "NES|Contra": {
+    "arquivo": "/imagens/capas/contra.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Contra (USA).png"
+  },
+  "NES|Mega Man 2": {
+    "arquivo": "/imagens/capas/mega-man-2.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Mega Man 2 (USA).png"
+  },
+  "NES|Double Dragon": {
+    "arquivo": "/imagens/capas/double-dragon.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Double Dragon (USA).png"
+  },
+  "NES|Ninja Gaiden": {
+    "arquivo": "/imagens/capas/ninja-gaiden.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System/blob/29607117d7dd3a0d42273dc5599ad5982cf5eb91/Named_Boxarts/Ninja Gaiden (USA).png"
+  },
+  "Master System|Alex Kidd in Miracle World": {
+    "arquivo": "/imagens/capas/alex-kidd-in-miracle-world.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/blob/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Boxarts/Alex Kidd in Miracle World (USA, Europe).png"
+  },
+  "Master System|Out Run": {
+    "arquivo": "/imagens/capas/out-run.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/blob/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Boxarts/OutRun (World).png"
+  },
+  "Master System|Phantasy Star": {
+    "arquivo": "/imagens/capas/phantasy-star.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/blob/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Boxarts/Phantasy Star (Brazil).png"
+  },
+  "Master System|Wonder Boy III: The Dragon's Trap": {
+    "arquivo": "/imagens/capas/wonder-boy-iii-the-dragon-s-trap.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Master_System_-_Mark_III/blob/3bb5e044786a3bc456c3f58c5d473748899b3dca/Named_Boxarts/Wonder Boy III - The Dragon's Trap (USA, Europe).png"
+  },
+  "Mega Drive|Golden Axe": {
+    "arquivo": "/imagens/capas/golden-axe.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis/blob/cdae3026b7499b36c0162b394a1ec2ef28b82705/Named_Boxarts/Golden Axe (World).png"
+  },
+  "TurboGrafx-16|Blazing Lazers": {
+    "arquivo": "/imagens/capas/blazing-lazers.webp",
+    "fonte": "https://github.com/libretro-thumbnails/NEC_-_PC_Engine_-_TurboGrafx_16/blob/33cbdb64bd99347ea47a5390584214f18d772b1f/Named_Boxarts/Blazing Lazers (USA).png"
+  },
+  "Game Boy|Super Mario Land": {
+    "arquivo": "/imagens/capas/super-mario-land.webp",
+    "fonte": "https://github.com/libretro-thumbnails/Nintendo_-_Game_Boy/blob/f033af49af2d9761d6821aff479bb0ba5feea5e3/Named_Boxarts/Super Mario Land (World).png"
+  },
+  "Atari 2600|Enduro": {
+    "arquivo": "/imagens/capas/enduro.webp",
+    "fonte": "https://atariage.com/box_page.php?SoftwareLabelID=163"
   }
 }

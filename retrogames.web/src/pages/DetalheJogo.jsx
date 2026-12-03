@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import capas from '../utils/capas.json'
+import jogarOnline from '../utils/jogarOnline.json'
 import InspecaoMidia from '../components/InspecaoMidia'
 import { arteJogo } from '../utils/arteJogo'
 import { cenarioJogo } from '../utils/cenarioJogo'
@@ -23,7 +24,9 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
   }, [id])
 
   const jogo = resultado?.id === id ? resultado.jogo : null
-  const capa = jogo && capas[`${jogo.nomePlataforma}|${jogo.nome}`]
+  const chaveJogo = jogo && `${jogo.nomePlataforma}|${jogo.nome}`
+  const capa = capas[chaveJogo]
+  const opcaoJogavel = jogarOnline[chaveJogo]
   const arte = jogo && arteJogo(jogo)
   return (
     <main className={`pagina-detalhe estante-detalhe jogo-pagina ${jogo ? `tema-${cenarioJogo(jogo)}` : ''} ${arte ? `arte-${arte.tema}` : ''}`}>
@@ -66,6 +69,15 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
                   onClick={() => alternarComparacao(jogo.id)}>
                   {comparacao.includes(jogo.id) ? 'Remover da comparação' : 'Selecionar para comparar'}
                 </button>
+                {opcaoJogavel && (
+                  <div className="mt-3">
+                    <a className="btn btn-contorno w-100" href={opcaoJogavel.url}
+                      target="_blank" rel="noopener noreferrer" aria-describedby="edicao-jogavel">
+                      Testar jogo no navegador ↗
+                    </a>
+                    <small id="edicao-jogavel">{opcaoJogavel.edicao} · Site externo: {opcaoJogavel.provedor}</small>
+                  </div>
+                )}
                 {comparacao.includes(jogo.id) && <Link className="d-inline-block mt-2" to="/comparar">Abrir comparação</Link>}
               </div>
             </div>
