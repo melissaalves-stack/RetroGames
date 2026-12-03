@@ -90,11 +90,9 @@ function Catalogo({ comparacao, alternarComparacao }) {
           aoFiltrar={aplicarFiltro} />
         <div>
         {destaque && (
-          <details className="mostruario-interativo">
-            <summary>Inspecionar os destaques em 3D</summary>
-            <div className="catalogo-vitrine mb-4">
+          <section className="catalogo-vitrine mb-4" aria-label="Jogos em destaque">
             <div>
-              <InspecaoMidia key={destaque.id} jogo={destaque} capa={fichaCapa(destaque)} compacto />
+              <InspecaoMidia key={destaque.id} jogo={destaque} compacto />
               <Link to={`/jogos/${destaque.id}`} state={{ origem: local.pathname + local.search + '#catalogo' }} className="catalogo-destaque-link">
                 <h2>{destaque.nome}</h2>
                 <span>{formatarPreco(destaque.preco)} · Ver jogo →</span>
@@ -109,8 +107,7 @@ function Catalogo({ comparacao, alternarComparacao }) {
                 </button>
               ))}
             </div>
-            </div>
-          </details>
+          </section>
         )}
 
         {!carregando && resultado.erro && (

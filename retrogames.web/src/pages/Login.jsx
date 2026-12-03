@@ -32,7 +32,7 @@ export default function Login({ definirUsuario, usuario }) {
 
   return (
     <main className="abertura">
-      <img className="abertura-vitrine" src="/imagens/locadora.webp" alt="Cartuchos de Entrega Lunar e Jardim Secreto em uma estante iluminada de locadora." />
+      <img className="abertura-vitrine" src="/imagens/vitrine.webp" alt="Cartuchos de Entrega Lunar e Jardim Secreto e disco de Rali da Maré sobre pedestais." />
       <form className="painel-formulario ficha-login" data-dev="sessao" onSubmit={entrar}>
         <h1>Bem-vindo ao <strong>RetroGames</strong></h1>
         {erro && <div role="alert" className="alert alert-danger">{erro}</div>}

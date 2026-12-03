@@ -81,3 +81,85 @@
   }
   .estante-catalogo .filtros-catalogo .btn-contorno { color: var(--tinta); border-color: #775b37; }
 }
+
+/* Paleta da campanha impressa do RetroGames. */
+:root {
+  --petroleo: #071e33;
+  --tinta: #10263a;
+  --papel-locadora: #fff0ce;
+  --vermelho: #bd211a;
+  --marinho: #071e33;
+}
+#root { background: var(--papel-locadora); }
+.barra-navegacao, .rodape, .abertura { background: var(--marinho); }
+.logo { border-bottom: .2em double #ec3824; }
+.abertura-vitrine { object-fit: contain; mask-image: none; }
+.ficha-login h1 strong { display: block; font-size: 1.23em; }
+.ficha-login .btn-primario, .btn-primario {
+  --bs-btn-bg: #bd211a; --bs-btn-border-color: #bd211a;
+  --bs-btn-hover-bg: #921b16; --bs-btn-hover-border-color: #921b16;
+}
+@media (min-width: 850px) {
+  .abertura { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); }
+  .ficha-login { width: 94%; padding: clamp(1.8rem, 3vw, 4rem); }
+}
+.estante-catalogo, .jogo-pagina, .quiz-pagina, .comparar-pagina {
+  color: var(--tinta);
+  background: radial-gradient(ellipse at 32% 27%, #fff7e4, var(--papel-locadora) 72%);
+}
+.estante-catalogo .catalogo-titulo, .comparar-cabecalho, .quiz-cabecalho { text-align: center; }
+.estante-catalogo .titulo-secao::after, .comparar-cabecalho .titulo-secao::after { margin-inline: auto; }
+.estante-catalogo .contador, .estante-catalogo .catalogo-destaque-link { color: var(--tinta); }
+.estante-catalogo .catalogo-destaque-link span { color: #a6251d; }
+.estante-catalogo .catalogo-vitrine, .estante-catalogo .catalogo-seletores button,
+.estante-catalogo .cartao-jogo, .comparar-peca {
+  color: var(--tinta); background: #fff3d7; border-color: #af9e82;
+}
+.estante-catalogo .catalogo-seletores button[aria-pressed="true"] { border-color: #bb2e20; box-shadow: inset 4px 0 #bb2e20; }
+.estante-catalogo .catalogo-seletores button strong, .estante-catalogo .cartao-jogo-corpo .preco { color: #a6251d; }
+.estante-catalogo .cartao-jogo-corpo { color: var(--tinta); background: #fff9ea; border-color: #b29c79; }
+.estante-catalogo .cartao-jogo-generos, .estante-catalogo .cartao-jogo-plataforma,
+.estante-catalogo .estante-ver-jogo, .estante-catalogo .btn-contorno,
+.comparar-jogo h2, .quiz-resultado a:not(.btn) { color: var(--tinta); }
+.estante-catalogo .btn-contorno { border-color: #988368; }
+.estante-catalogo .cartao-jogo .midia-palco, .comparar-peca .midia-palco {
+  background: radial-gradient(ellipse at 50% 80%, #dfc395, #fff3d8 70%);
+}
+.estante-catalogo .inspecao, .estante-catalogo .inspecao-cenario, .estante-catalogo .inspecao-controles {
+  background: transparent; border-color: #af9e8266; color: var(--tinta);
+}
+.estante-catalogo .inspecao-cenario::before, .estante-catalogo .inspecao-pedestal,
+.jogo-pagina::before, .jogo-pagina::after, .jogo-pagina .inspecao-pedestal { display: none; }
+.jogo-pagina .jogo-conteudo > a, .jogo-pagina .jogo-manchete p,
+.jogo-pagina .jogo-fonte-arte, .jogo-pagina .inspecao-controles span { color: var(--tinta); }
+.jogo-pagina .jogo-manchete { border-color: transparent; }
+.jogo-pagina .jogo-manchete h1 { text-shadow: none; }
+.jogo-pagina .jogo-manchete .jogo-sinopse { margin-top: 1rem; font-weight: 500; }
+.jogo-cenario-global span:first-child {
+  inset: auto auto 3% -10%; width: 64%; height: 13%; transform: rotate(28deg);
+  background: linear-gradient(to bottom, #b6251c 0 29%, #ffc343 30% 59%, #10263a 60%); opacity: .88;
+}
+.jogo-cenario-global span:nth-child(2), .jogo-cenario-global span:last-child { display: none; }
+.jogo-vitrine .motivo-jogo {
+  z-index: 0; inset: auto 1% 16% auto; width: 48%; height: 50%; opacity: .84;
+  filter: drop-shadow(0 5px 7px #593b3a55);
+}
+.jogo-pagina .inspecao-palco { margin-left: 0; }
+.jogo-pagina .inspecao-controles span { background: #fff2d8; }
+.jogo-pagina .detalhe-dados { background: #fff3d7; }
+.quiz-etapas, .quiz-etapas [aria-current], .quiz-pagina .botao-voltar-quiz { color: var(--tinta); }
+.quiz-pagina:has(.fliperama-quiz) { display: block; }
+.quiz-pagina:has(.fliperama-quiz) .quiz-cabecalho { text-align: center; padding: .5rem; }
+.quiz-etapas { justify-content: center; }
+@media (min-width: 1120px) {
+  .jogo-pagina .jogo-conteudo:has(.detalhe-grade) {
+    display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 1.55fr) minmax(245px, .8fr);
+    column-gap: clamp(1rem, 2vw, 2.25rem); align-items: start;
+  }
+  .jogo-conteudo > a { grid-column: 1 / -1; }
+  .jogo-pagina .jogo-manchete { max-width: none; grid-column: 1; grid-row: 2; z-index: 1; }
+  .jogo-pagina .jogo-manchete h1 { font-size: clamp(2.7rem, 5vw, 5.6rem); }
+  .jogo-pagina .detalhe-grade { display: contents; }
+  .jogo-vitrine { grid-column: 2; grid-row: 2; }
+  .jogo-pagina .detalhe-dados { grid-column: 3; grid-row: 2; margin-top: 1rem; }
+}

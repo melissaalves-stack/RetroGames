@@ -33,7 +33,6 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
     <main className={`pagina-detalhe estante-detalhe jogo-pagina ${jogo ? `tema-${cenarioJogo(jogo)}` : ''} ${arte ? `arte-${arte.tema}` : ''}`}>
       <div className="jogo-cenario-global" aria-hidden="true">
         <span /><span /><span />
-        {motivos[chaveJogo] && <img className="motivo-jogo" src={motivos[chaveJogo]} alt="" />}
       </div>
       <div className="container jogo-conteudo">
         <Link to={local.state?.origem ?? '/catalogo'}>← Voltar ao catálogo</Link>
@@ -44,9 +43,11 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
             <header className="jogo-manchete">
               <p>{jogo.nomePlataforma} · {jogo.anoLancamento}</p>
               <h1>{jogo.nome}</h1>
+              <p className="jogo-sinopse">{jogo.descricao}</p>
             </header>
             <div className="detalhe-grade">
               <div className="jogo-vitrine">
+                {motivos[chaveJogo] && <img className="motivo-jogo" src={motivos[chaveJogo]} alt="" />}
                 <InspecaoMidia key={id} jogo={jogo} />
                 {arte?.personagem && <img className="jogo-personagem" src={`/imagens/personagens/${arte.personagem}`} alt={arte.descricao} draggable="false" />}
                 <div className="jogo-creditos">
@@ -55,8 +56,6 @@ export default function DetalheJogo({ adicionar, comparacao, alternarComparacao 
                 </div>
               </div>
               <div className="detalhe-dados" data-dev="compra">
-                <h2>Sobre esta edição</h2>
-                <p>{jogo.descricao}</p>
                 <p className="preco">{formatarPreco(jogo.preco)} <small className="preco-demonstracao">Preço de demonstração</small></p>
                 <dl>
                   <dt>Mídia</dt><dd>{tipoMidia(jogo.nomePlataforma)}</dd>
